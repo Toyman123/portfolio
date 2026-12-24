@@ -1,0 +1,194 @@
+@font-face{font-family:"IM Fell";src:url("./assets/im-fell-dw-pica-400-latin.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("./assets/courier-prime-400-latin.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("./assets/courier-prime-700-latin.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Reenie Beanie";src:url("./assets/reenie-beanie-400-latin.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url("./assets/host-grotesk-latin.woff2") format("woff2");font-weight:300 800;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#e8dbc0,#1c130d);--ink:light-dark(#2b1a10,#f3e6cc);--soft:light-dark(#664d39,#bfa88a);--line:light-dark(#c4b18e,#46342a);--lift:#fbf5e6;
+  --p:var(--ink);--tint:light-dark(#dccba8,#2a1d14);--hit:#ffd977;--paper:#f7eeda;--type:"Courier Prime",monospace;
+  --out:cubic-bezier(.16,1,.3,1);--gut:clamp(20px,4vw,56px);--r:4px;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-p=blue]{--p:light-dark(#1b5a60,#7cc0c0)}
+[data-p=orange]{--p:light-dark(#9a3a10,#f08a55)}
+[data-p=green]{--p:light-dark(#3a5c24,#a5c57c)}
+[data-p=amber]{--p:light-dark(#764a00,#efb549)}
+.inputs,.book,.log,.switches,.page,.phone,.cv{color-scheme:light;color:#2b1a10;--ink:#2b1a10;--mute:#664d39}
+body::before{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;background:url("./assets/grain.webp");opacity:.05;mix-blend-mode:multiply}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;scrollbar-color:var(--soft) var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 clamp(1rem,.96rem + .2vw,1.125rem)/1.5 "Host Grotesk",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--ink);color:var(--bg)}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button,input,textarea{font:inherit;color:inherit;accent-color:var(--p);caret-color:var(--p)}
+button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px;border-radius:6px}
+h2:focus{outline:none}
+h1,h2{font-family:"IM Fell",Georgia,serif;font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2.5rem,1.4rem + 3.9vw,4.7rem);line-height:1.02}
+p{text-wrap:pretty}
+output,dd,.log li,.answer{font-variant-numeric:tabular-nums}
+.nb{white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:fixed;left:16px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px}.skip:focus{top:12px}
+
+.nav{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:60px;padding:0 var(--gut);background:var(--bg);font-size:.95rem}
+.nav a{text-decoration:none}.nav-name{justify-self:start;font:400 1.5rem/1 "IM Fell",Georgia,serif}
+.nav nav{display:flex;gap:28px}
+.nav nav a{color:var(--soft);padding:8px 0;transition:color .25s}.nav nav a:hover{color:var(--ink)}.nav nav a[aria-current]{color:var(--p);font-weight:600}
+.nav-end{grid-column:-2;justify-self:end;display:flex;align-items:center;gap:12px}.nav-end a{padding:8px 0}
+#theme{display:grid;place-items:center;width:44px;height:44px;margin-right:-12px;border:0;background:none;border-radius:50%}#theme svg{transition:rotate .6s var(--out)}
+:root[data-theme=dark] #theme svg{rotate:180deg}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:3px;border:1.5px solid light-dark(#8d7459,#8d7459);background:none;text-decoration:none;font-weight:500;transition:background .2s,border-color .2s,scale .2s}
+.btn:hover{border-color:var(--ink)}.btn:active{scale:.97}.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.solid:hover{background:color-mix(in oklab,var(--ink) 84%,var(--bg))}
+
+/* Opening */
+.hero{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(36px,5vh,64px);min-height:calc(100svh - 60px);padding:clamp(20px,4vh,48px) var(--gut) 24px}
+.hero-text{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:end}
+h1{font-size:clamp(4.5rem,10.6vw,9.8rem);line-height:.92;letter-spacing:-.025em}
+.hero-side p{font-size:clamp(1.125rem,1rem + .55vw,1.4rem);line-height:1.4;max-width:34em}
+.hero-side b{font-weight:600}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}.plain{padding:10px 6px}
+.lineup{display:grid;grid-template-columns:.95fr 1.05fr .95fr 1.6fr;gap:clamp(14px,2vw,30px);align-items:end;flex:1}
+.obj{display:block;text-decoration:none}
+.obj-art{display:grid;grid-template-rows:1fr auto;padding:10px 10px 0;border-radius:3px;background:#fdfdfb;color:#17171a;box-shadow:0 1px 2px rgb(0 0 0/.16),0 18px 34px -18px rgb(0 0 0/.45);rotate:var(--tilt);transition:translate .5s var(--out),rotate .5s var(--out)}
+.obj:is(:hover,:focus-visible) .obj-art{translate:0 -8px;rotate:0deg}
+.obj-name{padding:9px 4px 11px;font:400 1.45rem/1.15 "IM Fell",Georgia,serif}
+.o-form{--tilt:-1.6deg}.o-note{--tilt:1.1deg}.o-phone{--tilt:-.7deg}.o-photo{--tilt:1.3deg}
+.o-form .obj-art{height:clamp(250px,48vh,500px)}.o-note .obj-art{height:clamp(220px,40vh,420px)}.o-phone .obj-art{height:clamp(270px,53vh,560px)}.o-photo .obj-art{height:clamp(240px,45vh,470px)}
+.photo{display:grid;overflow:hidden;min-height:0}.photo img{grid-area:1/1;width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 60%}
+.photo .film{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s var(--out)}.after .photo .film{clip-path:inset(0)}
+html:not(.js) .film{clip-path:none!important}
+
+/* Projects */
+.project{--top:clamp(60px,6.4vw,92px);padding:var(--top) var(--gut) 0;scroll-margin-top:calc(16px - var(--top))}
+.head{display:grid;grid-template-columns:1.35fr 1fr;gap:20px 48px;align-items:end;margin-bottom:clamp(28px,3.5vw,48px)}
+.head p{max-width:36em;font-size:clamp(1.0625rem,1rem + .3vw,1.2rem)}
+.stage{position:relative;border-radius:var(--r);background:var(--tint);padding:clamp(22px,4vw,60px)}
+.foot{display:grid;grid-template-columns:1.35fr 1fr;gap:12px 48px;margin-top:22px;color:var(--soft);font-size:1rem}
+.foot p:first-child{max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}.links a{color:var(--ink);font-weight:500;padding:4px 0}.links a:hover{color:var(--p)}.links span{color:var(--soft)}
+.foot .links span{flex-basis:100%}
+
+/* Filing: real court pages, answers typed on */
+.scene{padding:0;margin-inline:calc(var(--gut)*-1);width:calc(100% + var(--gut)*2);border-radius:0;overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.filing{margin-inline:calc(var(--gut)*-1);padding:clamp(24px,3.4vw,52px) var(--gut) clamp(36px,4.5vw,72px);border-radius:0;overflow:hidden;background:radial-gradient(120% 130% at 22% 0,#8a5a34,#55331d 48%,#2a170c)}
+.inputs{display:grid;grid-template-columns:1fr 1fr auto auto;gap:6px clamp(28px,3vw,52px);align-items:start;padding:26px 32px 20px;border:10px solid #fdfaf1;border-radius:3px;background:radial-gradient(130% 170% at 50% 40%,#f6edd6 45%,#dccdab);box-shadow:0 1px 2px rgb(0 0 0/.4),0 26px 40px -20px rgb(0 0 0/.8);color:#0d0b0a;font:400 1.3rem/1.3 "IM Fell",Georgia,serif}
+.field span{display:flex;justify-content:space-between;align-items:baseline;gap:14px;white-space:nowrap}
+.field output{min-width:7.2em;text-align:center;border-bottom:1.5px solid #0d0b0a;font:700 1.15rem/1.35 var(--type);letter-spacing:-.03em}
+input[type=range]{appearance:none;display:block;width:100%;height:60px;background:none;cursor:grab}
+input[type=range]:active{cursor:grabbing}
+.field input{background:linear-gradient(#0d0b0a,#0d0b0a) 0 50%/1.5px 15px no-repeat,linear-gradient(#0d0b0a,#0d0b0a) 100% 50%/1.5px 15px no-repeat,linear-gradient(#0d0b0a,#0d0b0a) 0 50%/100% 1.5px no-repeat}
+.field input::-webkit-slider-runnable-track{height:60px}.field input::-moz-range-track{height:60px}
+.field input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:19px;border:0;border-radius:50%;background:#0d0b0a;transition:scale .2s}
+.field input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#0d0b0a}
+.field input:is(:hover,:active)::-webkit-slider-thumb{scale:1.2}
+.kids{border:0;padding:0}.kids legend{padding:0}
+.seg{display:flex;gap:18px;height:60px;align-items:center}
+.seg input{position:absolute;opacity:0;pointer-events:none}.seg label{cursor:pointer}
+.seg span{display:flex;align-items:center;gap:8px;min-height:44px;font:700 1.15rem/1 var(--type)}
+.seg span::before{content:"";width:18px;height:18px;border:1.5px solid #0d0b0a}.seg label:hover span::before{background:rgb(255 214 92/.5)}
+.seg input:checked+span::before{background:linear-gradient(45deg,transparent 44%,#0d0b0a 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,#0d0b0a 44% 56%,transparent 56%)}.seg input:focus-visible+span{outline:2.5px solid #0d0b0a;outline-offset:3px}
+.answer{display:flex;flex-direction:column-reverse;gap:12px;white-space:nowrap}.answer strong{padding:4px 12px 2px;border-bottom:1.5px solid #0d0b0a;background:rgb(255 214 92/.5);font:700 1.9rem/1.2 var(--type);letter-spacing:-.04em;text-align:center}
+.fine{grid-column:1/-1;font-size:1.2rem}
+.forms{display:grid;grid-template-columns:434fr 416fr 330fr;gap:clamp(14px,1.8vw,28px);align-items:start;margin-top:clamp(24px,3vw,44px)}
+.page{padding:10px 10px 0;background:#fdfaf1;border-radius:3px;box-shadow:0 1px 2px rgb(0 0 0/.4),0 26px 40px -20px rgb(0 0 0/.8);transition:rotate .5s var(--out),translate .5s var(--out)}
+.p1{rotate:-1.1deg}.p2{rotate:.8deg;margin-top:26px}.p3{rotate:-.6deg;margin-top:8px}
+.page figcaption{padding:10px 4px 12px;font-size:1rem;color:#664d39}.page figcaption b{color:#0d0b0a;font:400 1.3rem/1.2 "IM Fell",Georgia,serif;margin-right:4px}
+.sheet{position:relative;container-type:inline-size;overflow:hidden}.sheet{color:#0d0b0a}.sheet img{display:block;width:100%;height:auto}
+.v,.x{position:absolute;font-family:var(--type);font-weight:700;color:#0d0b0a;line-height:1;white-space:nowrap}
+.v{font-size:max(2.7cqw,11px);letter-spacing:-.04em;display:flex;justify-content:center}.v.key{font-size:max(3.5cqw,13px);background:rgb(255 214 92/.5)}.p3 .v{font-size:max(4cqw,12px)}.p3 .v.key{font-size:max(5cqw,14px)}.v.tight{letter-spacing:-.09em}.p2 .v.tight{font-size:max(2.6cqw,9.25px)}
+.x{translate:-50% -50%;width:2.1cqw;aspect-ratio:1;background:linear-gradient(45deg,transparent 43%,#0d0b0a 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#0d0b0a 43% 57%,transparent 57%)}.x[hidden]{display:none}
+@media(hover:hover){.page:hover{rotate:0deg;translate:0 -6px}}
+
+/* Lifts: notebook on the gym floor */
+.lifts{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr) minmax(0,.92fr);gap:clamp(18px,2.4vw,40px);align-items:center;min-height:min(50vw,690px);padding:clamp(28px,4vw,64px) var(--gut)}
+.book{position:relative;grid-column:2;rotate:-1.6deg;padding:52px 24px 22px 62px;border-radius:4px 4px 8px 8px;background:radial-gradient(circle at 50% 50%,#3d3a33 0 6px,transparent 7px) 0 10px/30px 26px repeat-x,linear-gradient(90deg,transparent 46px,#d9776a 46px 47.5px,transparent 47.5px),#f8f0da;box-shadow:0 2px 3px rgb(0 0 0/.35),0 30px 46px -22px rgb(0 0 0/.75)}
+#note{display:block;width:100%;height:288px;resize:none;border:0;padding:0;background:repeating-linear-gradient(transparent 0 39px,#a9bfc9 39px 40px) local;font:400 2.1rem/40px "Reenie Beanie",cursive;color:#1d3f8f}
+#note:focus-visible{outline-offset:8px}
+.adds{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px}.adds button{min-height:44px;padding:0;border:0;background:none;font:400 1.65rem/1 "Reenie Beanie",cursive;color:#2b1a10;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.adds button:hover{text-decoration-thickness:2px}.adds .reset{font:500 1rem/1 "Host Grotesk",sans-serif;color:#664d39}
+.log{grid-column:3;display:grid;gap:22px;align-content:start;min-height:360px;rotate:1.2deg;padding:26px 26px 30px;border-radius:3px;background:var(--paper);box-shadow:0 2px 3px rgb(0 0 0/.35),0 30px 46px -22px rgb(0 0 0/.75)}
+.ex h3{font:700 1.2rem/1.25 var(--type);letter-spacing:-.02em}.ex h3 span{display:block;font-weight:400;font-size:1rem;color:var(--mute)}
+.ex ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 30px;margin-top:4px;border-bottom:1px solid #a9bfc9}
+.ex li{font:400 2.1rem/40px "Reenie Beanie",cursive;color:#1d3f8f}
+.ex p{margin-top:8px;color:var(--mute);font-family:var(--type)}.ex:not(.issue):not(.empty) p{font:400 1.6rem/1 "Reenie Beanie",cursive;color:#1d3f8f}.issue h3{text-decoration:underline wavy #7a2c0c 1.5px;text-underline-offset:.3em}.issue p{color:#7a2c0c}
+@media(prefers-reduced-motion:no-preference){.ex.new{animation:arrive .6s var(--out)}@keyframes arrive{from{opacity:0;translate:-24px 0}}}
+
+/* RotBlock: the feed runs on the phone in the photo */
+.fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .7s var(--out),opacity .4s}.fold>*{min-height:0;overflow:hidden}
+.rot{background:#26463d}@media(min-width:901px){.shot{margin-block:-4.6vw}}.shot{position:relative;aspect-ratio:16/9;width:100%}
+.phone{position:absolute;inset:0}
+.screen{position:absolute;left:0;top:0;width:300px;height:510px;transform-origin:0 0;padding:12px 12px 0;overflow:hidden;border-radius:5px;background:#ecd9b2;box-shadow:inset 0 0 26px rgb(120 60 10/.35);font-size:1rem;line-height:1.3}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgb(255 120 30/.22) 20%,rgb(255 150 60/.42) 52%,rgb(200 90 30/.26) 80%);mix-blend-mode:multiply;opacity:.6}.screen::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url("./assets/grain.webp");mix-blend-mode:soft-light;opacity:.38}.screen img{filter:sepia(.38) saturate(.85) contrast(.93)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 10px;font:400 1.3rem/1.2 "IM Fell",Georgia,serif}
+.view{position:absolute;inset:50px 12px 0;transition:opacity .4s,translate .6s var(--out)}
+.watch{opacity:0;translate:40px 0}.watching .watch{opacity:1;translate:0}.watching .home{opacity:0;translate:-40px 0}
+.view img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px}.view b{display:block;font-weight:600;margin-top:6px}
+.vid{padding-bottom:14px}.shorts{padding-bottom:14px}.shorts>b{margin:0 0 6px}.shorts>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.shorts img{aspect-ratio:3/4}
+.hideShorts [data-hide=hideShorts],.hideHome .home .fold,.hideRecommended [data-hide=hideRecommended],.hideComments [data-hide=hideComments]{grid-template-rows:0fr;opacity:0}
+.blocked{position:absolute;inset:80px 4px auto;text-align:center;opacity:0;translate:0 24px;transition:opacity .3s,translate .6s var(--out)}
+.hideHome .blocked{opacity:1;translate:0;transition-delay:.2s}.blocked b{font:400 1.45rem/1.15 "IM Fell",Georgia,serif}.blocked span{display:block;margin:10px 0 16px;color:#5a4433}.blocked em{display:block;text-align:left;font-style:normal;color:#5a4433;padding:10px 14px;border:1.5px solid #8d7459;border-radius:3px}
+.player b{padding-bottom:14px}.comments{padding:10px 12px 12px;margin-bottom:14px;background:#e4d3b0}.comments b,.next b{margin:0 0 6px}.comments p{color:#4a3627;margin-top:3px}
+.next>div{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;margin-bottom:9px}
+.switches{position:absolute;right:var(--gut);top:50%;translate:0 -50%;rotate:1.1deg;width:min(33%,430px);display:grid;padding:14px 26px;background:var(--paper);border-radius:3px;box-shadow:0 2px 3px rgb(0 0 0/.35),0 30px 46px -22px rgb(0 0 0/.75)}
+.switches label{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 0;cursor:pointer}.switches label+label{border-top:1px solid #cdb98f}
+.switches span{color:var(--mute);line-height:1.35}.switches b{display:block;color:var(--ink);font-weight:600;font-size:1.0625rem}
+.switches input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:1.5px solid #2b1a10;background:#fbf5e6;cursor:pointer}.switches label:hover input{background-color:#ffe7a6}
+.switches input:checked{background-image:linear-gradient(45deg,transparent 45%,#2b1a10 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#2b1a10 45% 55%,transparent 55%)}
+
+/* Lumi */
+.stage.lumi{padding:0;margin-inline:calc(var(--gut)*-1);border-radius:0;aspect-ratio:16/9;max-height:84svh;width:calc(100% + var(--gut)*2);overflow:hidden;background:#3b342a}
+.lumi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.lumi .orig{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#wipe{position:absolute;inset:0;height:100%;margin:0;opacity:0;touch-action:pan-y;cursor:ew-resize}
+#wipe::-webkit-slider-thumb{appearance:none;width:1px;height:100vh}#wipe::-moz-range-thumb{width:1px;height:100vh;border:0}
+.divider{position:absolute;inset:0 auto 0 var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.divider svg{position:absolute;top:50%;left:50%;translate:-50% -50%;width:52px;height:52px;padding:14px;border-radius:50%;background:#fff;color:#17171a;box-shadow:0 4px 16px rgb(0 0 0/.3)}
+#wipe:focus-visible~.divider svg{outline:3px solid #17171a;outline-offset:3px}
+.tag{position:absolute;top:24px;padding:8px 14px 5px;border-radius:2px;background:#2b1a10;color:#f7eeda;font:700 1rem/1.2 var(--type);pointer-events:none}.tag.l{left:var(--gut)}.tag.r{right:var(--gut)}
+.films{position:absolute;bottom:28px;left:50%;translate:-50% 0;display:flex;padding:5px;border-radius:4px;background:#2b1a10}
+.films button{min-height:46px;padding:0 20px;border:0;border-radius:2px;background:none;color:#fff;font-weight:500;transition:background .25s,color .25s}.films button:hover{background:#4d3626}.films [aria-pressed=true],.films [aria-pressed=true]:hover{background:#f4bd4f;color:#17171a}
+.films button:focus-visible{outline-color:#fff}
+
+/* Background and close */
+.about{position:relative;margin-top:clamp(60px,6.4vw,92px);padding:clamp(190px,25vw,400px) var(--gut) 0}.about .bg{height:clamp(300px,40.6vw,780px);object-position:80% 0}
+.cv{position:relative;max-width:1120px;margin-inline:auto;rotate:-.4deg;padding:clamp(28px,3.4vw,50px) clamp(24px,4vw,60px) 22px;border-radius:3px;background:var(--paper);--line:#cdb98f;--soft:#664d39;box-shadow:0 2px 3px rgb(0 0 0/.35),0 30px 46px -22px rgb(0 0 0/.75)}.cv h2{margin-bottom:26px}
+.about h2{font-size:clamp(2.1rem,1.4rem + 2.2vw,3.2rem)}
+.row{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.9fr) 11.5rem;gap:4px 28px;padding:26px 0;border-top:1px solid var(--line)}.row ul{padding-left:1.1em;margin-top:8px;max-width:58ch}.row li+li{margin-top:6px}
+.row h3{font:400 1.6rem/1.15 "IM Fell",Georgia,serif}.row p{max-width:56ch}.row span{color:var(--soft);text-align:right;font-family:var(--type)}
+.close{padding:clamp(64px,7.5vw,110px) var(--gut) 40px}
+.want{margin-top:18px;max-width:34em;font-size:clamp(1.125rem,1rem + .55vw,1.4rem);line-height:1.4}
+.credits{margin-top:14px;color:var(--soft);font-size:1rem}.credits summary{width:fit-content;padding:8px 0;cursor:pointer}.credits p{max-width:70ch;padding-top:4px}
+.mail{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin:32px 0 clamp(40px,5vw,68px)}.mail a{font-size:clamp(1.35rem,.8rem + 2.6vw,2.6rem);font-weight:500;letter-spacing:-.025em}
+
+::view-transition-group(open){animation-duration:.75s;animation-timing-function:cubic-bezier(.16,1,.3,1);overflow:clip;border-radius:var(--r)}
+::view-transition-old(open),::view-transition-new(open){height:100%;object-fit:cover}
+
+@media(max-width:1480px){.inputs{grid-template-columns:1fr 1fr;gap:12px 44px}.answer strong{align-self:start}}
+@media(max-width:1200px){
+    .forms{grid-template-columns:1fr 1fr}.p3{grid-column:1/3;justify-self:center;width:62%}
+  .lifts{grid-template-columns:1fr 1fr}.book{grid-column:1}.log{grid-column:2}
+}
+@media(max-width:900px){
+  .nav nav{display:none}.nav{grid-template-columns:1fr auto}
+  .hero{min-height:0}.hero-text,.head,.foot{grid-template-columns:1fr}
+  .hero-text{gap:34px}h1{font-size:clamp(3.2rem,19vw,8.5rem);white-space:nowrap}
+  .lineup{grid-template-columns:1fr 1fr;gap:20px 14px}.obj .obj-art{height:clamp(230px,62vw,440px)}
+  .rot{padding-bottom:28px}.shot{width:max(100%,860px);margin-left:min(0px,50% - .39*max(100%,860px))}
+  .switches{position:relative;inset:auto;translate:0;margin:-34px auto 0;width:min(100% - var(--gut)*2,460px)}
+}
+@media(max-width:860px){.inputs{grid-template-columns:1fr}}
+@media(max-width:380px){.field span{flex-wrap:wrap;gap:2px 14px}.seg{gap:10px}}
+@media(max-width:700px){
+  .inputs{padding:18px 14px 16px;border-width:8px;margin-inline:-8px;font-size:1.15rem}.field output{min-width:6.4em;font-size:1.05rem}.answer strong{align-self:start}
+  .forms{grid-template-columns:1fr;gap:22px}.page{margin-inline:-8px}.p2,.p3{margin-top:0}.p3{grid-column:auto;width:auto}
+  .lifts{grid-template-columns:1fr;padding-block:270px 36px;gap:26px}.lifts .bg{height:560px;object-position:7% 0;mask:linear-gradient(#000 70%,transparent)}.lifts{background:#a08d78}#note{font-size:1.8rem}.book,.log{grid-column:1}.book{padding:48px 16px 18px 56px}.log{min-height:300px}
+  .stage.lumi{aspect-ratio:4/5}.films{width:calc(100% - 24px);bottom:14px;overflow-x:auto;scrollbar-width:none}.films button{padding:0 9px;flex:1 0 auto;font-size:.9375rem;letter-spacing:-.01em}
+  .switches{grid-template-columns:1fr 1fr;padding:4px 16px;gap:0 18px}.switches label{padding:12px 0;gap:10px}.switches label+label{border:0}.switches label:nth-child(n+3){border-top:1px solid #cdb98f}.switches span{font-size:0}.switches b{font-size:1rem;line-height:1.2}
+  .about{padding:190px 12px 0}.cv{padding:26px 18px 10px}.row{grid-template-columns:1fr}.row span{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+html:not(.js) :is(.adds,.switches,.films,.screen,.divider,.kids,.field input,#theme,#copy,#wipe){display:none}

@@ -1,0 +1,9 @@
+node_modules
+dist
+.vercel
+.env*
+
+# Working notes and screenshots, kept on this computer
+.impeccable
+PRODUCT.md
+DESIGN.md

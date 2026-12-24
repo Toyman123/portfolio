@@ -1,0 +1,198 @@
+import { childSupport } from './lib/cssa'
+import { EXERCISES } from './lib/exercises'
+import { parseWorkoutNote } from './lib/parser'
+import natural from './assets/rooftop-lm1.webp'
+import golden from './assets/rooftop-lm2.webp'
+import disposable from './assets/rooftop-lm3.webp'
+import cine from './assets/rooftop-lm4.webp'
+import mono from './assets/rooftop-lm5.webp'
+
+const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!
+const $$ = <T extends Element = HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)]
+const root = document.documentElement
+const calm = matchMedia('(prefers-reduced-motion: reduce)')
+
+/* Theme */
+const darkQuery = matchMedia('(prefers-color-scheme: dark)')
+const themeButton = $<HTMLButtonElement>('#theme')
+const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches)
+const labelTheme = () => themeButton.setAttribute('aria-label', `Switch to ${isDark() ? 'light' : 'dark'} theme`)
+themeButton.addEventListener('click', () => {
+  const flip = () => {
+    const next = isDark() ? 'light' : 'dark'
+    root.dataset.theme = next
+    try { localStorage.setItem('theme', next) } catch { /* private window */ }
+    labelTheme()
+  }
+  if (document.startViewTransition && !calm.matches) document.startViewTransition(flip)
+  else flip()
+})
+darkQuery.addEventListener('change', labelTheme)
+labelTheme()
+
+/* Opening lineup: each object goes from before to after once, then again on hover or focus. */
+const objects = $$<HTMLAnchorElement>('.obj')
+objects.forEach((o, i) => {
+  if (calm.matches) { o.classList.add('after'); return }
+  setTimeout(() => o.classList.add('after'), 700 + i * 380)
+  let timer = 0
+  const replay = () => { clearTimeout(timer); o.classList.remove('after'); timer = window.setTimeout(() => o.classList.add('after'), 420) }
+  o.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') replay() })
+  o.addEventListener('click', (e) => {
+    const section = $(o.hash), stage = section.querySelector<HTMLElement>('.stage')!, art = o.querySelector<HTMLElement>('.obj-art')!
+    if (!document.startViewTransition || calm.matches || e.metaKey || e.ctrlKey || e.shiftKey) return
+    e.preventDefault()
+    clearTimeout(timer); o.classList.add('after')
+    art.style.viewTransitionName = 'open'
+    const t = document.startViewTransition(() => {
+      art.style.viewTransitionName = ''
+      stage.style.viewTransitionName = 'open'
+      history.pushState(null, '', o.hash)
+      section.scrollIntoView({ behavior: 'instant' })
+    })
+    t.finished.finally(() => { stage.style.viewTransitionName = '' })
+    section.querySelector<HTMLElement>('h2')!.tabIndex = -1
+    section.querySelector<HTMLElement>('h2')!.focus({ preventScroll: true })
+  })
+})
+
+/* Navigation follows the project on screen. */
+const navLinks = $$<HTMLAnchorElement>('.nav nav a')
+const watcher = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    const link = navLinks.find((a) => a.hash === `#${e.target.id}`)
+    if (e.isIntersecting) link?.setAttribute('aria-current', 'true')
+    else link?.removeAttribute('aria-current')
+  }
+}, { rootMargin: '-45% 0px -54% 0px' })
+$$('.project').forEach((s) => watcher.observe(s))
+
+/* Divorce filing */
+const usd = (v: number, digits = 0) => v.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits })
+const num = (v: number, digits = 2) => v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+const a = $<HTMLInputElement>('#in-a'), b = $<HTMLInputElement>('#in-b')
+function file() {
+  const kids = +$<HTMLInputElement>('input[name=kids]:checked').value
+  const r = childSupport(+a.value, +b.value, kids)
+  const values: Record<string, string> = {
+    monthly: num(r.monthly), annual: num(r.annual), obligation: num(r.obligation), proRata: num(r.annual), share: (r.share * 100).toFixed(2), otherShare: (100 - r.share * 100).toFixed(2),
+    payor: num(+a.value, 0), other: num(+b.value, 0), kids: String(kids), zero: '0',
+  }
+  const marks: Record<string, boolean> = { always: true, payorHigher: +a.value >= +b.value, otherHigher: +b.value > +a.value, under: !r.overCap, over: r.overCap, [`kids${kids}`]: true }
+  $('#out-a').textContent = usd(+a.value); $('#out-b').textContent = usd(+b.value)
+  a.setAttribute('aria-valuetext', usd(+a.value)); b.setAttribute('aria-valuetext', usd(+b.value))
+  $('#monthly').textContent = usd(r.monthly, 2)
+  $('#rule').textContent = r.lowIncome
+    ? 'At this income New York’s low-income rule sets a smaller amount.'
+    : r.overCap ? 'This example uses the first $193,000 of combined income. Parents or a court can go higher.' : `${Math.round(r.percentage * 100)}% of combined income, split by each parent’s share.`
+  $$('.x').forEach((x) => { x.hidden = !marks[x.dataset.x!] })
+  $$('.v').forEach((dd) => {
+    const next = values[dd.dataset.v!]
+    if (dd.textContent === next) return
+    dd.textContent = next
+    if (!calm.matches) { dd.getAnimations().forEach((x) => x.cancel()); dd.animate([{ backgroundColor: 'var(--hit)' }, {}], { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' }) }
+  })
+}
+$('.inputs').addEventListener('input', file)
+/* A finger that lands on a slider and then scrolls the page puts the slider back. */
+for (const r of $$<HTMLInputElement>('input[type=range]')) {
+  let was = r.value
+  r.addEventListener('pointerdown', () => { was = r.value })
+  r.addEventListener('pointercancel', () => { requestAnimationFrame(() => { r.value = was; r.dispatchEvent(new Event('input', { bubbles: true })) }) })
+}
+file()
+
+/* OptimalLifts */
+const START = 'incline press 70x7 70x7\nohp 95 8,8,6\nlateral raises 3x12 @ 20\nfelt strong'
+const note = $<HTMLTextAreaElement>('#note'), log = $('#log')
+const el = (tag: string, cls = '', text = '') => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n }
+let seen = new Set<string>()
+function parse() {
+  const result = parseWorkoutNote(note.value, EXERCISES), lines = note.value.split('\n'), now = new Set<string>()
+  const rows: HTMLElement[] = []
+  for (const { exercise, sets, comment, sourceLines } of result.exercises) {
+    const row = el('div', 'ex'), title = el('h3', '', exercise.name)
+    const typed = lines[sourceLines[0] - 1].trim().toLowerCase()
+    const alias = [...exercise.aliases].sort((x, y) => y.length - x.length).find((n) => typed.startsWith(n))
+    if (alias && !typed.startsWith(exercise.name.toLowerCase())) title.append(el('span', '', `from “${alias}”`))
+    const list = el('ul')
+    for (const s of sets) list.append(el('li', '', s.bodyweight ? `${s.weight ? `BW + ${s.weight}` : 'BW'} × ${s.reps}` : `${s.weight} × ${s.reps}`))
+    row.append(title, list)
+    if (comment) row.append(el('p', '', comment))
+    now.add(exercise.id)
+    if (!seen.has(exercise.id)) row.classList.add('new')
+    rows.push(row)
+  }
+  for (const i of result.issues) {
+    const row = el('div', 'ex issue')
+    row.append(el('h3', '', i.text), el('p', '', i.message))
+    rows.push(row)
+  }
+  if (!rows.length) { const row = el('div', 'ex empty'); row.append(el('p', '', 'Type an exercise and its sets, like “ohp 95x8”.')); rows.push(row) }
+  seen = now
+  log.replaceChildren(...rows)
+}
+note.value = START
+note.addEventListener('input', parse)
+$$<HTMLButtonElement>('[data-add]').forEach((btn) => btn.addEventListener('click', () => {
+  note.value = `${note.value.trimEnd()}\n${btn.dataset.add}`.trimStart()
+  note.scrollTop = note.scrollHeight
+  parse()
+}))
+$('#note-reset').addEventListener('click', () => { note.value = START; parse() })
+parse()
+
+/* RotBlock */
+const phone = $('#phone'), screen_ = $('.screen')
+/* Fit the feed to the glass of the photographed phone: corners as fractions of the photo. */
+const GLASS = [[.2555, .166], [.4715, .160], [.5285, .808], [.3105, .829]]
+function fit() {
+  const W = phone.clientWidth, H = phone.clientHeight, w = screen_.offsetWidth, h = screen_.offsetHeight
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = GLASS.map(([x, y]) => [x * W, y * H])
+  const dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3
+  const d = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / d, k = (dx1 * sy - sx * dy1) / d
+  screen_.style.transform = `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1].join()})`
+}
+new ResizeObserver(fit).observe(phone)
+const ids = ['hideShorts', 'hideHome', 'hideRecommended', 'hideComments'] as const
+const describe = () => {
+  const on = ids.filter((id) => $<HTMLInputElement>(`#${id}`).checked).map((id) => $(`label:has(#${id}) b`).textContent)
+  phone.setAttribute('aria-label', `Example video app. Filters on: ${on.join(', ') || 'none'}.`)
+}
+ids.forEach((id) => $<HTMLInputElement>(`#${id}`).addEventListener('change', (e) => {
+  phone.classList.toggle(id, (e.target as HTMLInputElement).checked)
+  const watch = id === 'hideRecommended' || id === 'hideComments'
+  phone.classList.toggle('watching', watch)
+  $('#phone-title').textContent = watch ? 'Video' : 'Home'
+  describe()
+}))
+describe()
+
+/* Lumi Cam */
+const FILMS: Record<string, [string, string]> = { lm1: ['Natural', natural], lm2: ['Golden', golden], lm3: ['Disposable', disposable], lm4: ['Cine', cine], lm5: ['Mono', mono] }
+const lumi = $('#lumi-stage'), wipe = $<HTMLInputElement>('#wipe')
+wipe.addEventListener('input', () => { lumi.style.setProperty('--x', `${wipe.value}%`); wipe.setAttribute('aria-valuetext', `${Math.round(100 - +wipe.value)}% film`) })
+let wanted = 'lm2'
+$$<HTMLButtonElement>('[data-film]').forEach((btn) => btn.addEventListener('click', async () => {
+  const id = btn.dataset.film!, [name, src] = FILMS[id], img = $<HTMLImageElement>('#film-img')
+  wanted = id
+  $$('[data-film]').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)))
+  const next = new Image(); next.src = src
+  try { await next.decode() } catch { return }
+  if (wanted !== id) return
+  const old = img.cloneNode() as HTMLImageElement
+  old.removeAttribute('id'); old.alt = ''; old.className = 'fading'
+  img.after(old); img.src = src
+  $('#film-tag').textContent = name
+  if (calm.matches) old.remove()
+  else old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: 'ease-out', fill: 'forwards' }).finished.finally(() => old.remove())
+}))
+$$('[data-film]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.film === 'lm2')))
+
+/* Email */
+const copy = $<HTMLButtonElement>('#copy')
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('troygoetz10@gmail.com'); copy.textContent = 'Copied' }
+  catch { copy.textContent = 'Select the address to copy' }
+  setTimeout(() => { copy.textContent = 'Copy email' }, 2200)
+})

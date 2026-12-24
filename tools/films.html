@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><script type="module">
+import { FILMS } from '/@fs/C:/Users/troyg/lumi-cam/src/film/films.ts'
+import { FilmRenderer } from '/@fs/C:/Users/troyg/lumi-cam/src/film/renderer.ts'
+const r = new FilmRenderer(), W = 1920, H = 1080, out = {}
+const src = await createImageBitmap(await (await fetch('/@fs/C:/Users/troyg/lumi-cam/test-photos/rooftop.jpg')).blob())
+const part = await createImageBitmap(src, 0, 420, 5197, 2923, { resizeWidth: W, resizeHeight: H, resizeQuality: 'high' })
+r.setPhoto(part)
+const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d')
+g.drawImage(part, 0, 0); out.original = c.toDataURL('image/webp', .8)
+for (const f of FILMS) { g.putImageData(r.thumbnail(f, W, H), 0, 0); out[f.id.toLowerCase()] = c.toDataURL('image/webp', .72) }
+window.out = out; document.title = 'ready'
+</script>

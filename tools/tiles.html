@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><script type="module">
+import { FILMS } from '/@fs/C:/Users/troyg/lumi-cam/src/film/films.ts'
+import { FilmRenderer } from '/@fs/C:/Users/troyg/lumi-cam/src/film/renderer.ts'
+const S = '/@fs/' + new URLSearchParams(location.search).get('src') + '/', out = {}
+const load = async f => createImageBitmap(await (await fetch(S + f)).blob())
+const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h })
+const W = 1000, H = 1200, r = new FilmRenderer()
+// a stack of real court pages, lit from one side
+const pages = { a: await load('p6.jpg'), b: await load('p15.jpg'), c: await load('p29.jpg'), d: await load('p46.jpg') }
+const c = canvas(W, H), g = c.getContext('2d')
+g.fillStyle = '#3a2a1e'; g.fillRect(0, 0, W, H)
+const sheet = (img, x, y, w, a, blur) => { g.save(); g.translate(x, y); g.rotate(a); g.shadowColor = 'rgba(12,6,0,.62)'; g.shadowBlur = 46; g.shadowOffsetX = 20; g.shadowOffsetY = 26; g.fillStyle = '#f4efe4'; const h = w * img.height / img.width; g.fillRect(-w / 2, -h / 2, w, h); g.shadowColor = 'transparent'; g.globalCompositeOperation = 'multiply'; g.filter = `blur(${blur}px)`; g.drawImage(img, -w / 2, -h / 2, w, h); g.restore() }
+sheet(pages.a, 230, 330, 980, -.24, 2.2); sheet(pages.b, 800, 420, 980, .17, 1.4); sheet(pages.c, 420, 860, 1000, -.1, .8); sheet(pages.d, 640, 900, 1040, .065, 0)
+let l = g.createLinearGradient(0, 0, W, H); l.addColorStop(0, 'rgba(255,214,150,.34)'); l.addColorStop(.45, 'rgba(255,220,170,0)'); l.addColorStop(1, 'rgba(24,12,4,.62)'); g.fillStyle = l; g.fillRect(0, 0, W, H)
+const crop = async (f, x, y, w, h, tw, th) => { const i = await load(f); return createImageBitmap(i, x * i.width, y * i.height, w * i.width, h * i.height, { resizeWidth: tw, resizeHeight: th, resizeQuality: 'high' }) }
+const set = { forms: await createImageBitmap(c), gym: await crop('gym.jpg', .12, 0, .72, 1, 1200, 1110), phone: await crop('phone.jpg', .17, 0, .56, 1, 1000, 1186) }
+for (const [n, img] of Object.entries(set)) {
+  r.setPhoto(img); const k = canvas(img.width, img.height), kg = k.getContext('2d')
+  kg.drawImage(img, 0, 0); out[n + '-original'] = k.toDataURL('image/webp', .8)
+  for (const f of FILMS) { kg.putImageData(r.thumbnail(f, img.width, img.height), 0, 0); out[`${n}-${f.id.toLowerCase()}`] = k.toDataURL('image/webp', .78) }
+}
+window.out = out; document.title = 'ready'
+</script>

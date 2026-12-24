@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><script type="module">
+import { FILMS } from '/@fs/C:/Users/troyg/lumi-cam/src/film/films.ts'
+import { FilmRenderer } from '/@fs/C:/Users/troyg/lumi-cam/src/film/renderer.ts'
+const S = '/@fs/' + new URLSearchParams(location.search).get('src') + '/', out = {}, r = new FilmRenderer()
+const load = async f => createImageBitmap(await (await fetch(S + f)).blob())
+const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h })
+const film = async (name, c, f, q) => { r.setPhoto(await createImageBitmap(c)); const k = canvas(c.width, c.height); k.getContext('2d').putImageData(r.thumbnail(FILMS[f], c.width, c.height), 0, 0); out[name] = k.toDataURL('image/webp', q) }
+const crop = (i, x, y, w, h, W) => { const c = canvas(W, Math.round(W * (h * i.height) / (w * i.width))); c.getContext('2d').drawImage(i, x * i.width, y * i.height, w * i.width, h * i.height, 0, 0, c.width, c.height); return c }
+// the real court pages, cropped to the child support lines, on aged paper
+for (const [n, f, x, y, w, h] of [['jd3', 'p15.jpg', .19, .316, .71, .394], ['jd4', 'p29.jpg', .22, .4325, .68, .4215], ['ucs', 'p46.jpg', .08, .365, .39, .202]]) {
+  const ink = crop(await load(f), x, y, w, h, 1100), c = canvas(ink.width, ink.height), g = c.getContext('2d')
+  const l = g.createLinearGradient(0, 0, c.width, c.height); l.addColorStop(0, '#fbf4e3'); l.addColorStop(1, '#e3d4b4'); g.fillStyle = l; g.fillRect(0, 0, c.width, c.height)
+  r.setPhoto(await createImageBitmap(c)); g.putImageData(r.thumbnail(FILMS[0], c.width, c.height), 0, 0)
+  g.globalCompositeOperation = 'multiply'; g.filter = 'contrast(1.35)'; g.drawImage(ink, 0, 0); out['page-' + n] = c.toDataURL('image/webp', .84)
+}
+// dumbbells to the left, bare floor to the right for the notebook
+{ const i = await load('gym.jpg'), c = canvas(1920, 1080), g = c.getContext('2d'), iw = 1080 * i.width / i.height, x0 = -.15 * iw, k = canvas(1100, 1080), q = k.getContext('2d')
+  g.drawImage(i, x0, 0, iw, 1080)
+  q.drawImage(i, .735 * i.width, 0, .265 * i.width, .265 * i.width * 1080 / 1100, 0, 0, 1100, 1080)
+  const m = q.createLinearGradient(0, 0, 260, 0); m.addColorStop(0, 'transparent'); m.addColorStop(1, '#000'); q.globalCompositeOperation = 'destination-in'; q.fillStyle = m; q.fillRect(0, 0, 1100, 1080)
+  g.drawImage(k, 900, 0); g.drawImage(k, 900, 0)
+  await film('scene-gym', c, 3, .74) }
+// the grain elevator above the three friends, for the background section
+{ const i = await load('friends.jpg'), c = canvas(1920, 780), g = c.getContext('2d'); g.filter = 'brightness(.62) contrast(1.35)'; g.drawImage(i, 0, 0, i.width, i.width * 780 / 1920, 0, 0, 1920, 780); await film('scene-depot', c, 2, .7) }
+{ const i = await load('phone.jpg'), k = 1400; await film('scene-phone', crop(i, 330 / k, 262 / 929.8, 800 / k, 450 / 929.8, 1920), 2, .66) }
+for (const [n, f, x, y, w, h, W] of [['concert', 'concert.jpg', .05, .15, .9, .76, 480], ['skater', 'skater.jpg', .05, .15, .9, .76, 480], ['friends', 'friends.jpg', .05, .15, .9, .76, 480], ['night', 'night-a.jpg', .3, .05, .4, .95, 200], ['car', 'car.jpg', .15, .1, .7, .8, 200], ['couch', 'couch.jpg', .32, .05, .36, .95, 200]]) await film('feed-' + n, crop(await load(f), x, y, w, h, W), 0, .75)
+{ const c = canvas(220, 220), g = c.getContext('2d'), d = g.createImageData(220, 220); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255 } g.putImageData(d, 0, 0); out.grain = c.toDataURL('image/webp', .5) }
+window.out = out; document.title = 'ready'
+</script>

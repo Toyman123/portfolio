@@ -1,0 +1,30 @@
+import type { Exercise } from './types'
+// Names and aliases from OptimalLifts' starting routines, plus the three lifts visitors try first.
+const e = (id: string, name: string, aliases: string[], bodyweight = false): Exercise => ({ id, name, aliases, bodyweight })
+export const EXERCISES: Exercise[] = [
+  e('incline-chest-press', 'Incline Chest Press', ['incline press', 'incline bench', 'inclint chest press']),
+  e('converging-chest-press', 'Converging Chest Press', ['converging press']),
+  e('pec-deck', 'Pec Deck', ['pecdeck']),
+  e('shoulder-press', 'Shoulder Press', ['ohp']),
+  e('lateral-raise', 'Lateral Raise', ['lateral raises', 'lat raise']),
+  e('tricep-pushdown', 'Tricep Pushdown', ['triceps pushdown', 'pushdown']),
+  e('overhead-extension', 'Overhead Extension', ['overhead tricep extension']),
+  e('pull-up', 'Pull Up', ['pullup', 'pull ups', 'pu'], true),
+  e('seated-row', 'Seated Row', ['seated cable row', 'cable row', 'cable rows', 'c row']),
+  e('wide-row', 'Wide Row', ['wide grip row', 'wide cable row']),
+  e('dumbbell-row', 'Dumbbell Row', ['db row']),
+  e('lat-pulldown', 'Lat Pulldown', ['lat pull', 'lat pull down', 'pulldown']),
+  e('rear-delt', 'Rear Delt', ['rear delts', 'rear delt fly']),
+  e('straight-bar-curl', 'Straight Bar Curl', ['bar curl']),
+  e('bayesian-curl', 'Bayesian Curl', ['bayesian curls', 'baysian curl']),
+  e('bench-press', 'Bench Press', ['bench', 'flat bench']),
+  e('squat', 'Squat', ['squats', 'back squat', 'back squats']),
+  e('deadlift', 'Deadlift', ['deadlifts']),
+  e('leg-press', 'Leg Press', ['press']),
+  e('rdl', 'Romanian Deadlift', ['rdl', 'romanian deadlifts']),
+  e('leg-extension', 'Leg Extension', ['leg ext', 'extensions']),
+  e('leg-curl', 'Seated Leg Curl', ['leg curl', 'ham curl']),
+  e('crunch', 'Crunch', ['crunches']),
+  e('hanging-leg-raise', 'Hanging Leg Raise', ['hanging leg raises', 'hlr'], true),
+  e('calf-raise', 'Calf Raise', ['calves', 'calf raises']),
+]
