@@ -1,41 +1,32 @@
 /* Motion borrowed from film and paper. Everything rests in its finished state, and all of it is off for reduced motion. */
 @property --x{syntax:"<percentage>";inherits:true;initial-value:38%}
-@property --wound{syntax:"<percentage>";inherits:false;initial-value:0%}
 @property --w1{syntax:"<percentage>";inherits:false;initial-value:100%}
 @property --w2{syntax:"<percentage>";inherits:false;initial-value:100%}
 @property --w3{syntax:"<percentage>";inherits:false;initial-value:100%}
 @property --w4{syntax:"<percentage>";inherits:false;initial-value:100%}
 
-/* A strip of film under the menu. It winds on as you scroll and turns amber as far as you've read. */
-.nav::after{content:"";position:absolute;inset:auto 0 -4px;height:9px;pointer-events:none;background:linear-gradient(90deg,#c98a2b var(--wound),light-dark(#2b1a10,#5b4637) 0);mask:linear-gradient(#000 0 0) 0 0/100% 2px repeat-x,linear-gradient(#000 0 0) 0 100%/100% 2px repeat-x,linear-gradient(90deg,#000 0 8px,transparent 8px) 0 0/16px 100% repeat-x}
-
 @media(prefers-reduced-motion:no-preference){
-@supports(animation-timeline:scroll()){
-  .nav::after{animation:wind linear both;animation-timeline:scroll(root)}
-  @keyframes wind{from{--wound:0%;mask-position:0 0,0 100%,0 0}to{--wound:100%;mask-position:0 0,0 100%,1600px 0}}
-  .lifts .bg{animation:pan linear both;animation-timeline:view()}
-  @keyframes pan{from{transform:scale(1.14) translateY(-4%)}to{transform:scale(1.14) translateY(4%)}}
-}
-
 /* Opening: the name inks in, prints slide across the table and spin to a stop, then develop. */
 .js h1{padding:.12em .06em .28em 0;margin:-.12em -.06em -.28em 0;mask:linear-gradient(100deg,#000 42%,transparent 58%) 0 0/240% 100% no-repeat;animation:ink 1.3s cubic-bezier(.4,0,.2,1) backwards}
 @keyframes ink{from{mask-position:100% 0}to{mask-position:0 0}}
 .js .obj{animation:slide 1.35s cubic-bezier(.12,.85,.2,1) calc(.1s + var(--i,0)*.14s) backwards}
-.obj{--sx:-55vw;--sy:12vh;--turn:-65deg;--ox:-15vw;--oy:-5vh;--or:-10deg}
-.o-note{--sx:-18vw;--sy:85vh;--turn:55deg;--ox:-5vw;--oy:9vh;--or:7deg}
-.o-phone{--sx:26vw;--sy:85vh;--turn:-60deg;--ox:4vw;--oy:-11vh;--or:9deg}
-.o-photo{--sx:75vw;--sy:-6vh;--turn:48deg;--ox:15vw;--oy:3vh;--or:-7deg}
+.obj{--sx:-55vw;--sy:12vh;--turn:-65deg}
+.o-note{--sx:-18vw;--sy:85vh;--turn:55deg}
+.o-phone{--sx:26vw;--sy:85vh;--turn:-60deg}
+.o-photo{--sx:75vw;--sy:-6vh;--turn:48deg}
 .o-note{--i:1}.o-phone{--i:2}.o-photo{--i:3}
 @keyframes slide{from{transform:translate(var(--sx),var(--sy)) rotate(var(--turn))}}
-/* Scrolling away sweeps the prints apart. Headings wind in from the right, the way the strip under the menu runs. */
-@supports(animation-timeline:scroll()){
-  .js .obj{animation:slide 1.35s cubic-bezier(.12,.85,.2,1) calc(.1s + var(--i,0)*.14s) backwards,sweep linear both;animation-timeline:auto,scroll(root);animation-range:normal,0px 100vh}
-  @media(max-width:900px){.js .obj{animation-range:normal,50vh 140vh}}
-  @keyframes sweep{from{translate:0 0;rotate:0deg}to{translate:var(--ox) var(--oy);rotate:var(--or)}}
-  .head h2,.head p,.close h2{animation:reel cubic-bezier(.2,.7,.3,1) both;animation-timeline:view();animation-range:entry 0% cover 34%}
-  .head h2,.close h2{--reel:11vw}.head p{--reel:20vw}
-  @keyframes reel{from{translate:var(--reel) 0}to{translate:0 0}}
+/* After the opening nothing travels: things fade in as they arrive and out as they pass under the menu. */
+@supports(animation-timeline:view()){
+  .js .obj{animation:slide 1.35s cubic-bezier(.12,.85,.2,1) calc(.1s + var(--i,0)*.14s) backwards,fade-out linear both;animation-timeline:auto,view();animation-range:normal,exit 15% exit 85%}
+  .hero-text{animation:fade-out linear both;animation-timeline:view();animation-range:exit calc(100% - 100px) exit calc(100% - 45px)}
+  .head,.stage,.foot,.about{animation:fade-in linear both,fade-out linear forwards;animation-timeline:view();animation-range:entry 0% entry 200px,exit calc(100% - 100px) exit calc(100% - 45px)}
+  .close{animation:fade-in linear both;animation-timeline:view();animation-range:entry 0% entry 200px}
+  @keyframes fade-out{from{opacity:1}to{opacity:0}}
 }
+@keyframes fade-in{from{opacity:0}}
+/* Its own name, so it plays again after the fade a set gets when it is first added. */
+@keyframes logged{from{opacity:0}}
 .js .photo{position:relative;animation:develop 2.4s cubic-bezier(.3,0,.3,1) backwards;animation-delay:calc(.45s + var(--i,0)*.22s)}
 .js .photo::after{content:"";position:absolute;inset:0;opacity:0;background:#5d4a37;animation:emulsion 2.2s cubic-bezier(.5,0,.4,1) backwards;animation-delay:inherit}
 @keyframes develop{from{filter:contrast(.4) brightness(.8) sepia(.75) blur(3px)}55%{filter:contrast(.75) brightness(1.05) sepia(.6) blur(.6px)}to{filter:none}}
@@ -49,11 +40,9 @@
   .obj:hover .obj-art::after{opacity:1}
 }
 
-/* Court forms: dealt onto the desk, then typed. */
+/* Court forms: fade in, then typed. */
 .wait .page,.wait .log,.wait.cv{opacity:0}
-.go .page{animation:deal .85s var(--out) backwards}.go .p2{animation-delay:.14s}.go .p3{animation-delay:.28s}
-@keyframes deal{from{opacity:0;transform:translate(var(--from,-70px),90px) rotate(-7deg)}40%{opacity:1}}
-.p2{--from:0px}.p3{--from:70px}
+.go .page{animation:fade-in .9s ease-out backwards}.go .p2{animation-delay:.14s}.go .p3{animation-delay:.28s}
 .x{animation:stamp .26s var(--out) backwards}
 @keyframes stamp{from{opacity:0;transform:scale(2.4)}}
 .go .v{animation:type .55s steps(9,end) backwards}
@@ -72,8 +61,8 @@
 .lifts.wait #note{--w1:0%;--w2:0%;--w3:0%;--w4:0%}
 .lifts.go #note{animation:write 2.7s linear backwards}
 @keyframes write{0%{--w1:0%;--w2:0%;--w3:0%;--w4:0%}26%{--w1:100%;--w2:0%}30%{--w2:0%}50%{--w2:100%;--w3:0%}54%{--w3:0%}80%{--w3:100%;--w4:0%}84%{--w4:0%}100%{--w1:100%;--w2:100%;--w3:100%;--w4:100%}}
-.lifts.go .log{animation:deal .8s var(--out) backwards;--from:60px}
-.lifts.go .ex{animation:arrive .6s var(--out) backwards;animation-delay:.75s}.lifts.go .ex:nth-child(2){animation-delay:1.4s}.lifts.go .ex:nth-child(n+3){animation-delay:2.2s}
+.lifts.go .log{animation:fade-in .8s ease-out backwards}
+.lifts.go .ex{animation:logged .6s ease-out backwards;animation-delay:.75s}.lifts.go .ex:nth-child(2){animation-delay:1.4s}.lifts.go .ex:nth-child(n+3){animation-delay:2.2s}
 .lifts:not(.wait,.go) .ex.new li{animation:pen .45s ease-out backwards}.ex.new li:nth-child(2){animation-delay:.14s!important}.ex.new li:nth-child(n+3){animation-delay:.28s!important}
 @keyframes pen{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -10% -10% 0)}}
 
@@ -81,14 +70,14 @@
 .flick .home{animation:doom 4.8s cubic-bezier(.3,0,.1,1) .7s}
 @keyframes doom{0%,8%{transform:none}22%,34%{transform:translateY(-80px)}48%,60%{transform:translateY(-140px)}80%,100%{transform:none}}
 
-.cv.go{animation:deal 1s var(--out) backwards;--from:0px}
+.cv.go{animation:fade-in 1s ease-out backwards}
 
 /* Theme: an iris opens from the button. */
 .iris::view-transition-old(root){animation:none;mix-blend-mode:normal}
 .iris::view-transition-new(root){mix-blend-mode:normal;animation:iris .8s cubic-bezier(.5,0,.2,1)}
 @keyframes iris{from{clip-path:circle(0 at var(--ix) var(--iy))}to{clip-path:circle(150vmax at var(--ix) var(--iy))}}
 }
-.hero,main,.close{overflow-x:clip}
+.hero{overflow-x:clip}
 .screen .bar{position:relative;z-index:1;background:#ecd9b2;box-shadow:0 -12px 0 #ecd9b2}
 .leak{position:absolute;inset:0 -70%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(60% 120% at 30% 40%,#ffd27a,#ff7a2a 38%,#b3200a 62%,transparent 78%);opacity:0}
 @media(max-width:700px){.lifts:is(.wait,.go) .book::after{inset:48px 16px auto 56px}}

@@ -140,18 +140,14 @@ objects.forEach((o, i) => {
   const replay = () => { clearTimeout(timer); o.classList.remove('after'); timer = window.setTimeout(() => o.classList.add('after'), 420) }
   o.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && performance.now() > settled) replay() })
   o.addEventListener('click', (e) => {
-    const section = $(o.hash), stage = section.querySelector<HTMLElement>('.stage')!
+    const section = $(o.hash)
     if (!document.startViewTransition || calm.matches || e.metaKey || e.ctrlKey || e.shiftKey) return
     e.preventDefault()
     clearTimeout(timer); o.classList.add('after')
-    art.style.viewTransitionName = 'open'
-    const t = document.startViewTransition(() => {
-      art.style.viewTransitionName = ''
-      stage.style.viewTransitionName = 'open'
+    document.startViewTransition(() => {
       history.pushState(null, '', o.hash)
       section.scrollIntoView({ behavior: 'instant' })
     })
-    t.finished.finally(() => { stage.style.viewTransitionName = '' })
     section.querySelector<HTMLElement>('h2')!.tabIndex = -1
     section.querySelector<HTMLElement>('h2')!.focus({ preventScroll: true })
   })
@@ -280,11 +276,6 @@ enter($('.rot'), 5600, () => { if (!ids.some((id) => $<HTMLInputElement>(`#${id}
 const FILMS: Record<string, [string, string]> = { lm1: ['Natural', natural], lm2: ['Golden', golden], lm3: ['Disposable', disposable], lm4: ['Cine', cine], lm5: ['Mono', mono] }
 const lumi = $('#lumi-stage'), wipe = $<HTMLInputElement>('#wipe')
 wipe.addEventListener('input', () => { lumi.style.setProperty('--x', `${wipe.value}%`); wipe.setAttribute('aria-valuetext', `${Math.round(100 - +wipe.value)}% film`) })
-/* The look wipes itself in the first time, until someone takes hold of it. */
-enter(lumi, 1900, () => {
-  const show = lumi.animate([{ '--x': '96%' }, { '--x': wipe.value + '%' }] as unknown as Keyframe[], { duration: 1700, easing: 'cubic-bezier(.5,0,.15,1)' })
-  for (const type of ['pointerdown', 'input']) wipe.addEventListener(type, () => show.cancel(), { once: true })
-})
 let wanted = 'lm2'
 $$<HTMLButtonElement>('[data-film]').forEach((btn) => btn.addEventListener('click', async () => {
   const id = btn.dataset.film!, [name, src] = FILMS[id], img = $<HTMLImageElement>('#film-img')
@@ -299,7 +290,7 @@ $$<HTMLButtonElement>('[data-film]').forEach((btn) => btn.addEventListener('clic
   $('#film-tag').textContent = name
   if (!calm.matches) {
     const leak = el('div', 'leak'); $('.lumi .tag').before(leak)
-    leak.animate([{ opacity: 0, transform: 'translateX(-25%)' }, { opacity: .95, offset: .3 }, { opacity: 0, transform: 'translateX(30%)' }], { duration: 700, easing: 'ease-out' }).finished.finally(() => leak.remove())
+    leak.animate([{ opacity: 0 }, { opacity: .95, offset: .3 }, { opacity: 0 }], { duration: 700, easing: 'ease-out' }).finished.finally(() => leak.remove())
   }
   if (calm.matches) old.remove()
   else old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: 'ease-out', fill: 'forwards' }).finished.finally(() => old.remove())
