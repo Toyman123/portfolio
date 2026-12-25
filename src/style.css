@@ -120,7 +120,7 @@ input[type=range]:active{cursor:grabbing}
 .ex p{margin-top:8px;color:var(--mute);font-family:var(--type)}.ex:not(.issue):not(.empty) p{font:400 1.6rem/1 "Reenie Beanie",cursive;color:#1d3f8f}.issue h3{text-decoration:underline wavy #7a2c0c 1.5px;text-underline-offset:.3em}.issue p{color:#7a2c0c}
 @media(prefers-reduced-motion:no-preference){.ex.new{animation:fade-in .6s ease-out}}
 
-/* Stillwane: the feed runs on the phone in the photo */
+/* RotBlock: the feed runs on the phone in the photo */
 .fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .7s var(--out),opacity .4s}.fold>*{min-height:0;overflow:hidden}
 .rot{background:#26463d}@media(min-width:901px){.shot{margin-block:-4.6vw}}.shot{position:relative;aspect-ratio:16/9;width:100%}
 .phone{position:absolute;inset:0}
