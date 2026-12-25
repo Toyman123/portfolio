@@ -244,7 +244,7 @@ $('#note-reset').addEventListener('click', () => { note.value = START; parse() }
 parse()
 enter($('.lifts'), 3000)
 
-/* RotBlock */
+/* Stillwane */
 const phone = $('#phone'), screen_ = $('.screen')
 /* Fit the feed to the glass of the photographed phone: corners as fractions of the photo. */
 const GLASS = [[.2555, .166], [.4715, .160], [.5285, .808], [.3105, .829]]
