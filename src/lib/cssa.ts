@@ -8,6 +8,8 @@ const cents = (v: number) => Math.round((v + Number.EPSILON) * 100) / 100
 
 export interface Support {
   combined: number; percentage: number; obligation: number; share: number
+  /** The payor's share before any low-income rule, which is the figure JD-4's pro rata line asks for. */
+  proRata: number
   annual: number; monthly: number; overCap: boolean; lowIncome: null | 'poverty' | 'self_support_reserve'
 }
 
@@ -18,9 +20,10 @@ export function childSupport(payor: number, other: number, children: number): Su
   const percentage = PCT[children] ?? 0.35
   const obligation = cents(Math.min(combined, CAP) * percentage)
   const share = payor / combined
-  let annual = cents(obligation * share)
+  const proRata = cents(obligation * share)
+  let annual = proRata
   let lowIncome: Support['lowIncome'] = null
   if (payor - annual < POVERTY) { annual = 300; lowIncome = 'poverty' }
   else if (payor - annual < SSR) { annual = cents(Math.max(600, payor - SSR)); lowIncome = 'self_support_reserve' }
-  return { combined, percentage, obligation, share, annual, monthly: cents(annual / 12), overCap: combined > CAP, lowIncome }
+  return { combined, percentage, obligation, share, proRata, annual, monthly: cents(annual / 12), overCap: combined > CAP, lowIncome }
 }

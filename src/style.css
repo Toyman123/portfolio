@@ -50,13 +50,16 @@ output,dd,.log li,.answer{font-variant-numeric:tabular-nums}
 h1{font-size:clamp(4.5rem,10.6vw,9.8rem);line-height:.92;letter-spacing:-.025em}
 .hero-side p{font-size:clamp(1.125rem,1rem + .55vw,1.4rem);line-height:1.4;max-width:34em}
 .hero-side b{font-weight:600}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}.plain{padding:10px 6px}
-.lineup{display:grid;grid-template-columns:.95fr 1.05fr .95fr 1.6fr;gap:clamp(14px,2vw,30px);align-items:end;flex:1}
-.obj{display:block;text-decoration:none}
-.obj-art{display:grid;grid-template-rows:1fr auto;padding:10px 10px 0;border-radius:3px;background:#fdfdfb;color:#17171a;box-shadow:0 1px 2px rgb(0 0 0/.16),0 18px 34px -18px rgb(0 0 0/.45);rotate:var(--tilt);transition:translate .5s var(--out),rotate .5s var(--out)}
-.obj:is(:hover,:focus-visible) .obj-art{translate:0 -8px;rotate:0deg}
+/* Prints lie where they were tossed. --dx, --dy and --spin are where a visitor has slid one to. */
+.lineup{position:relative;display:grid;grid-template-columns:17.5fr 19fr 16.5fr 29fr;justify-content:space-between;column-gap:clamp(24px,4.2vw,84px);align-items:start}
+.obj{position:relative;display:block;text-decoration:none;transform:translate(var(--dx,0px),var(--dy,0px));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.obj img{-webkit-user-drag:none}
+.obj.held{cursor:grabbing}.obj.held .obj-art{scale:1.04;box-shadow:0 2px 4px rgb(0 0 0/.14),0 38px 54px -22px rgb(0 0 0/.5)}
+.obj-art{display:grid;grid-template-rows:1fr auto;padding:10px 10px 0;border-radius:3px;background:#fdfdfb;color:#17171a;box-shadow:0 1px 2px rgb(0 0 0/.16),0 18px 34px -18px rgb(0 0 0/.45);rotate:calc(var(--tilt) + var(--spin,0deg));transition:translate .5s var(--out),rotate .5s var(--out),scale .35s var(--out),box-shadow .35s var(--out)}
+.obj:is(:hover,:focus-visible):not(.held,.sliding) .obj-art{translate:0 -8px;rotate:calc((var(--tilt) + var(--spin,0deg))*.35)}
 .obj-name{padding:9px 4px 11px;font:400 1.45rem/1.15 "IM Fell",Georgia,serif}
-.o-form{--tilt:-1.6deg}.o-note{--tilt:1.1deg}.o-phone{--tilt:-.7deg}.o-photo{--tilt:1.3deg}
-.o-form .obj-art{height:clamp(250px,48vh,500px)}.o-note .obj-art{height:clamp(220px,40vh,420px)}.o-phone .obj-art{height:clamp(270px,53vh,560px)}.o-photo .obj-art{height:clamp(240px,45vh,470px)}
+.o-form{--tilt:-7deg;margin-top:clamp(16px,5vh,56px)}.o-note{--tilt:5.5deg;margin-top:clamp(120px,26vh,270px)}.o-phone{--tilt:8deg}.o-photo{--tilt:-4.5deg;margin-top:clamp(80px,17vh,180px)}
+.o-form .obj-art{height:clamp(240px,43vh,480px)}.o-note .obj-art{height:clamp(210px,36vh,400px)}.o-phone .obj-art{height:clamp(240px,44vh,490px)}.o-photo .obj-art{height:clamp(220px,40vh,450px)}
 .photo{display:grid;overflow:hidden;min-height:0}.photo img{grid-area:1/1;width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 60%}
 .photo .film{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s var(--out)}.after .photo .film{clip-path:inset(0)}
 html:not(.js) .film{clip-path:none!important}
@@ -110,7 +113,7 @@ input[type=range]:active{cursor:grabbing}
 #note:focus-visible{outline-offset:8px}
 .adds{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px}.adds button{min-height:44px;padding:0;border:0;background:none;font:400 1.65rem/1 "Reenie Beanie",cursive;color:#2b1a10;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .adds button:hover{text-decoration-thickness:2px}.adds .reset{font:500 1rem/1 "Host Grotesk",sans-serif;color:#664d39}
-.log{grid-column:3;display:grid;gap:22px;align-content:start;min-height:360px;rotate:1.2deg;padding:26px 26px 30px;border-radius:3px;background:var(--paper);box-shadow:0 2px 3px rgb(0 0 0/.35),0 30px 46px -22px rgb(0 0 0/.75)}
+.log{grid-column:3;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:22px;align-content:start;min-height:360px;rotate:1.2deg;padding:26px 26px 30px;border-radius:3px;background:var(--paper);box-shadow:0 2px 3px rgb(0 0 0/.35),0 30px 46px -22px rgb(0 0 0/.75)}
 .ex h3{font:700 1.2rem/1.25 var(--type);letter-spacing:-.02em}.ex h3 span{display:block;font-weight:400;font-size:1rem;color:var(--mute)}
 .ex ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 30px;margin-top:4px;border-bottom:1px solid #a9bfc9}
 .ex li{font:400 2.1rem/40px "Reenie Beanie",cursive;color:#1d3f8f}
@@ -176,7 +179,8 @@ input[type=range]:active{cursor:grabbing}
   .nav nav{display:none}.nav{grid-template-columns:1fr auto}
   .hero{min-height:0}.hero-text,.head,.foot{grid-template-columns:1fr}
   .hero-text{gap:34px}h1{font-size:clamp(3.2rem,19vw,8.5rem);white-space:nowrap}
-  .lineup{grid-template-columns:1fr 1fr;gap:20px 14px}.obj .obj-art{height:clamp(230px,62vw,440px)}
+  .lineup{grid-template-columns:1fr 1fr;gap:26px 20px;padding-bottom:20px}.obj .obj-art{height:clamp(215px,58vw,430px)}
+  .o-form{--tilt:-5deg;margin:6px 3% 0 0}.obj-name{font-size:clamp(1.15rem,5.4vw,1.45rem)}.o-note{--tilt:4deg;margin:58px 0 0 2%}.o-phone{--tilt:4.5deg;margin:0 0 0 8%}.o-photo{--tilt:-3.5deg;margin:46px 4% 0 0}
   .rot{padding-bottom:28px}.shot{width:max(100%,860px);margin-left:min(0px,50% - .39*max(100%,860px))}
   .switches{position:relative;inset:auto;translate:0;margin:-34px auto 0;width:min(100% - var(--gut)*2,460px)}
 }
@@ -190,5 +194,17 @@ input[type=range]:active{cursor:grabbing}
   .switches{grid-template-columns:1fr 1fr;padding:4px 16px;gap:0 18px}.switches label{padding:12px 0;gap:10px}.switches label+label{border:0}.switches label:nth-child(n+3){border-top:1px solid #cdb98f}.switches span{font-size:0}.switches b{font-size:1rem;line-height:1.2}
   .about{padding:190px 12px 0}.cv{padding:26px 18px 10px}.row{grid-template-columns:1fr}.row span{text-align:left}
 }
+@media(max-width:380px){.switches{grid-template-columns:1fr}.switches label:nth-child(n+2){border-top:1px solid #cdb98f}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 html:not(.js) :is(.adds,.switches,.films,.screen,.divider,.kids,.field input,#theme,#copy,#wipe){display:none}
+/* Windows high contrast drops our colors, so draw the controls in the visitor's. The court forms, phone and compare line sit on photos and keep their own. */
+@media(forced-colors:active){
+  .sheet,.screen,.divider{forced-color-adjust:none}
+  .field input,.switches input,.seg span::before{forced-color-adjust:none}
+  .field input{background-image:linear-gradient(CanvasText,CanvasText),linear-gradient(CanvasText,CanvasText),linear-gradient(CanvasText,CanvasText)}
+  .field input::-webkit-slider-thumb{background:CanvasText}.field input::-moz-range-thumb{background:CanvasText}
+  .switches input,.switches label:hover input,.seg span::before,.seg label:hover span::before{border-color:CanvasText;background-color:Canvas}
+  .switches input:checked,.seg input:checked+span::before{background-image:linear-gradient(45deg,transparent 44%,CanvasText 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,CanvasText 44% 56%,transparent 56%)}
+  .films [aria-pressed=true],.films [aria-pressed=true]:hover{forced-color-adjust:none;background:Highlight;color:HighlightText}
+  .inputs,.book,.log,.switches,.cv,.films,.obj-art,.page{outline:1px solid CanvasText}
+}

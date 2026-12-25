@@ -18,7 +18,7 @@ await p.locator('.seg label').nth(0).click(); v = await dd(); ok(new Set(v).size
 ok((await p.locator('#rule').textContent()).includes('193,000'), 'cap note appears')
 ok(await p.locator('.x[data-x=over]').count() === 2 && await p.locator('.x[data-x=over]').nth(1).isVisible(), 'over the cap, "does not" is ticked')
 await p.locator('#in-a').fill('16000'); ok((await p.locator('#rule').textContent()).includes('low-income'), 'low-income note appears')
-await p.locator('.seg label').nth(2).click(); await p.locator('#in-a').fill('24000'); await p.locator('#in-b').fill('10000'); v = await dd(); ok(new Set([...v, await p.locator('.v[data-v=proRata]').textContent()]).size === 1 && v[0] === '2,454.00', `all three forms agree at a low income: ${v[0]}`)
+await p.locator('.seg label').nth(2).click(); await p.locator('#in-a').fill('24000'); await p.locator('#in-b').fill('10000'); v = await dd(); ok(new Set(v).size === 1 && v[0] === '2,454.00' && await p.locator('.v[data-v=proRata]').textContent() === '6,960.00' && (await p.locator('#rule').textContent()).includes('attorney'), `low income: owes ${v[0]}, JD-4 shows the full share and the note says so`)
 await p.locator('.seg label').nth(4).click(); ok(await p.locator('.v[data-v=kids]').textContent() === '5', 'five children prints a number')
 await p.locator('#in-a').fill('60000'); await p.locator('#in-b').fill('60000'); ok(await p.locator('.x[data-x=payorHigher]').isVisible() && !await p.locator('.x[data-x=otherHigher]').isVisible(), 'equal incomes tick one box')
 await p.locator('#in-b').focus(); await p.keyboard.press('ArrowRight'); ok(await p.locator('#out-b').textContent() === '$61,000', 'slider works from the keyboard')
@@ -37,7 +37,7 @@ if (mobile) for (const s of ['#in-a', '#wipe']) {
   ok(await p.locator(s).inputValue() === was && await p.evaluate(() => scrollY) > y0 + 40, `swiping over ${s} scrolls and leaves it at ${was} (now ${await p.locator(s).inputValue()})`)
 }
 const h = s => p.locator(s).evaluate(n => n.offsetHeight)
-const flip = async id => { await p.locator(`label:has(#${id})`).click(); await p.waitForTimeout(900) }
+const flip = async id => { await p.locator(`label:has(#${id})`).click(); await p.waitForTimeout(1500) }
 await flip('hideShorts'); ok(await h('.screen [data-hide=hideShorts]') < 1, 'Shorts collapse'); await flip('hideHome'); ok(await p.locator('.blocked').evaluate(n => getComputedStyle(n).opacity) === '1', 'home feed becomes a search box')
 await p.screenshot({ path: `.impeccable/shots/${mode}-home.png` })
 await flip('hideComments'); ok(await h('.screen [data-hide=hideComments]') < 1 && await p.locator('.watch').evaluate(n => getComputedStyle(n).opacity) === '1', 'comments collapse on the video screen')
@@ -46,7 +46,7 @@ await flip('hideRecommended'); ok(await h('.screen [data-hide=hideRecommended]')
 await p.locator('#wipe').scrollIntoViewIfNeeded(); const box = await p.locator('#lumi-stage').boundingBox()
 await p.mouse.move(box.x + box.width * .4, box.y + box.height * .4); await p.mouse.down(); await p.mouse.move(box.x + box.width * .75, box.y + box.height * .4, { steps: 5 }); await p.mouse.up()
 const x = parseFloat(await p.locator('#lumi-stage').evaluate(n => n.style.getPropertyValue('--x'))); ok(Math.abs(x - 75) < 2, `dragging follows the pointer (${x}%)`)
-for (const [i, n] of ['Natural', 'Golden', 'Disposable', 'Cine', 'Mono'].entries()) { await p.locator('[data-film]').nth(i).click(); await p.waitForTimeout(800); ok(await p.locator('#film-tag').textContent() === n && await p.locator('.fading').count() === 0, `film ${n}`) }
+for (const [i, n] of ['Natural', 'Golden', 'Disposable', 'Cine', 'Mono'].entries()) { await p.locator('[data-film]').nth(i).click(); await p.waitForFunction(n => document.querySelector('#film-tag').textContent === n && !document.querySelector('.fading'), n, { timeout: 3000 }).catch(() => {}); ok(await p.locator('#film-tag').textContent() === n && await p.locator('.fading').count() === 0, `film ${n}`) }
 await p.screenshot({ path: `.impeccable/shots/${mode}-mono.png` })
 const bg = () => p.evaluate(() => getComputedStyle(document.body).backgroundColor), was = await bg()
 await p.locator('#theme').click(); await p.waitForTimeout(500); ok(await bg() !== was, 'theme switches'); const now = await bg(); await p.reload(); ok(await bg() === now, 'theme is remembered')
