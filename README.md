@@ -15,6 +15,7 @@ npm run build     # makes dist/, ready for any static host
 - `src/lib/guard.ts` is a port of Parole's backup word rules, tested against 784 answers from the Swift original. `src/lib/room.ts` draws his guardroom.
 - `tools/check.mjs` uses every control on the page (`desktop`, `phone`, `webkit` or `calm`).
 - `tools/guard-print.mjs` makes Parole's opening print from the demo's own scene.
+- `tools/prints.mjs` makes the opening photo for Divorce Filing.
 - `tools/small.mjs` makes the phone-sized copies of the opening photos.
 - `vite.config.ts` puts the site's address in the link preview (`SITE_URL`, or Vercel's own setting).
 - `tools/resume.mjs` makes the public resume without a phone number.
