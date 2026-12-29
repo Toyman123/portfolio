@@ -1,6 +1,8 @@
 import { childSupport } from './lib/cssa'
 import { EXERCISES } from './lib/exercises'
+import { decide, type Task } from './lib/guard'
 import { parseWorkoutNote } from './lib/parser'
+import { drawRoom } from './lib/room'
 import natural from './assets/rooftop-lm1.webp'
 import golden from './assets/rooftop-lm2.webp'
 import disposable from './assets/rooftop-lm3.webp'
@@ -244,9 +246,9 @@ $('#note-reset').addEventListener('click', () => { note.value = START; parse() }
 parse()
 enter($('.lifts'), 3000)
 
-/* RotBlock */
+/* Parole */
 const phone = $('#phone'), screen_ = $('.screen')
-/* Fit the feed to the glass of the photographed phone: corners as fractions of the photo. */
+/* Fit the app to the glass of the photographed phone: corners as fractions of the photo. */
 const GLASS = [[.2555, .166], [.4715, .160], [.5285, .808], [.3105, .829]]
 function fit() {
   const W = phone.clientWidth, H = phone.clientHeight, w = screen_.offsetWidth, h = screen_.offsetHeight
@@ -256,21 +258,38 @@ function fit() {
   screen_.style.transform = `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1].join()})`
 }
 new ResizeObserver(fit).observe(phone)
-const ids = ['hideShorts', 'hideHome', 'hideRecommended', 'hideComments'] as const
-const describe = () => {
-  const on = ids.filter((id) => $<HTMLInputElement>(`#${id}`).checked).map((id) => $(`label:has(#${id}) b`).textContent)
-  phone.setAttribute('aria-label', `Example video app. Filters on: ${on.join(', ') || 'none'}.`)
+
+const TASKS: Task[] = [{ title: 'Finish essay', size: 120, at: 17 * 60 }, { title: 'Gym', size: 60 }]
+const room = drawRoom($<HTMLCanvasElement>('#room'), calm), boxes = $$<HTMLInputElement>('[data-task]'), reason = $<HTMLInputElement>('#reason')
+const day = { now: 13 * 60, breaksTaken: 0, refusals: 0, vague: 0, usedMinutes: 0 }
+const tick = () => boxes.forEach((b, i) => { TASKS[i].done = b.checked; $(`[data-t="${i}"]`).classList.toggle('done', b.checked) })
+function plead(message: string) {
+  const v = decide({ message, app: 'YouTube', tasks: TASKS, ...day })
+  // Changing the list works in the app, but here the two tasks are fixed.
+  if (v.edits) v.line = 'You can change the list in the app, not here.'
+  if (v.finished !== undefined) { boxes[v.finished].checked = true; tick() }
+  if (v.decision === 'refuse') day.refusals++
+  if (v.decision === 'ask') day.vague++
+  if (v.decision === 'open') { day.usedMinutes += v.minutes; if (v.isBreak) day.breaksTaken++ }
+  $('#said span').textContent = message; $('#line').textContent = v.line
+  const open = v.decision === 'open'
+  $('#pass b').textContent = `${v.minutes}:00`; phone.classList.toggle('open', open)
+  room.react(open ? 'yes' : v.decision === 'refuse' ? 'no' : v.decision === 'ask' ? 'ask' : 'flat', open)
+  const result = open ? ` YouTube is open for ${v.minutes} minutes.` : ''
+  $('#heard').textContent = `The guard says: ${v.line}${result}`
+  phone.setAttribute('aria-label', `Parole on a phone. The guard says: ${v.line}${result}`)
 }
-ids.forEach((id) => $<HTMLInputElement>(`#${id}`).addEventListener('change', (e) => {
-  phone.classList.remove('flick')
-  phone.classList.toggle(id, (e.target as HTMLInputElement).checked)
-  const watch = id === 'hideRecommended' || id === 'hideComments'
-  phone.classList.toggle('watching', watch)
-  $('#phone-title').textContent = watch ? 'Video' : 'Home'
-  describe()
-}))
-describe()
-enter($('.rot'), 5600, () => { if (!ids.some((id) => $<HTMLInputElement>(`#${id}`).checked)) phone.classList.add('flick') })
+boxes.forEach((b) => b.addEventListener('change', () => { if (!b.checked) day.breaksTaken = Math.min(day.breaksTaken, boxes.filter((x) => x.checked).length); tick() }))
+$('#plea').addEventListener('submit', (e) => {
+  e.preventDefault()
+  const text = reason.value.trim()
+  if (!text) return reason.focus()
+  plead(text); reason.value = ''
+  if (matchMedia('(pointer: coarse)').matches) reason.blur() // puts the keyboard away so the phone shows
+})
+$$('.excuses button').forEach((b) => b.addEventListener('click', () => plead(b.textContent!)))
+tick()
+enter($('.parole'), 1200)
 
 /* Lumi Cam */
 const FILMS: Record<string, [string, string]> = { lm1: ['Natural', natural], lm2: ['Golden', golden], lm3: ['Disposable', disposable], lm4: ['Cine', cine], lm5: ['Mono', mono] }

@@ -66,9 +66,8 @@
 .lifts:not(.wait,.go) .ex.new li{animation:pen .45s ease-out backwards}.ex.new li:nth-child(2){animation-delay:.14s!important}.ex.new li:nth-child(n+3){animation-delay:.28s!important}
 @keyframes pen{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -10% -10% 0)}}
 
-/* The feed keeps scrolling until something stops it. */
-.flick .home{animation:doom 4.8s cubic-bezier(.3,0,.1,1) .7s}
-@keyframes doom{0%,8%{transform:none}22%,34%{transform:translateY(-80px)}48%,60%{transform:translateY(-140px)}80%,100%{transform:none}}
+/* The guard answers. */
+.parole.go .talk p{animation:fade-in .35s ease-out backwards}.parole.go #line{animation-delay:.35s}
 
 .cv.go{animation:fade-in 1s ease-out backwards}
 
@@ -78,6 +77,5 @@
 @keyframes iris{from{clip-path:circle(0 at var(--ix) var(--iy))}to{clip-path:circle(150vmax at var(--ix) var(--iy))}}
 }
 .hero{overflow-x:clip}
-.screen .bar{position:relative;z-index:1;background:#ecd9b2;box-shadow:0 -12px 0 #ecd9b2}
 .leak{position:absolute;inset:0 -70%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(60% 120% at 30% 40%,#ffd27a,#ff7a2a 38%,#b3200a 62%,transparent 78%);opacity:0}
 @media(max-width:700px){.lifts:is(.wait,.go) .book::after{inset:48px 16px auto 56px}}

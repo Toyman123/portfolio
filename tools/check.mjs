@@ -8,7 +8,7 @@ const ok = (v, t) => { if (!v) bad++; console.log(mode, v ? 'ok  ' : 'FAIL', t) 
 const errors = []; p.on('pageerror', e => errors.push(e.message)); p.on('console', m => m.type() === 'error' && errors.push(m.text()))
 await p.goto('http://localhost:5240/'); await p.waitForTimeout(mode === 'calm' ? 200 : 3000)
 ok(await p.locator('.obj.after').count() === 4, 'all four opening tiles finish')
-for (const id of ['filing', 'lifts', 'rotblock', 'lumi']) {
+for (const id of ['filing', 'lifts', 'parole', 'lumi']) {
   await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.locator(`.obj[href="#${id}"]`).click(); await p.waitForTimeout(1100)
   const y = (await p.locator(`#${id} .stage`).boundingBox()).y; ok(y > 50 && y < 500, `opening ${id} lands on its demo (stage at ${Math.round(y)}px)`)
 }
@@ -36,13 +36,19 @@ if (mobile) for (const s of ['#in-a', '#wipe']) {
   await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(400)
   ok(await p.locator(s).inputValue() === was && await p.evaluate(() => scrollY) > y0 + 40, `swiping over ${s} scrolls and leaves it at ${was} (now ${await p.locator(s).inputValue()})`)
 }
-const h = s => p.locator(s).evaluate(n => n.offsetHeight)
-const flip = async id => { await p.locator(`label:has(#${id})`).click(); await p.waitForTimeout(1500) }
-await flip('hideShorts'); ok(await h('.screen [data-hide=hideShorts]') < 1, 'Shorts collapse'); await flip('hideHome'); ok(await p.locator('.blocked').evaluate(n => getComputedStyle(n).opacity) === '1', 'home feed becomes a search box')
-await p.screenshot({ path: `.impeccable/shots/${mode}-home.png` })
-await flip('hideComments'); ok(await h('.screen [data-hide=hideComments]') < 1 && await p.locator('.watch').evaluate(n => getComputedStyle(n).opacity) === '1', 'comments collapse on the video screen')
-await p.screenshot({ path: `.impeccable/shots/${mode}-watch.png` })
-await flip('hideRecommended'); ok(await h('.screen [data-hide=hideRecommended]') < 1, 'recommendations collapse')
+const line = () => p.locator('#line').textContent(), isOpen = () => p.locator('#phone').evaluate(n => n.classList.contains('open'))
+const ask = async t => { await p.locator('#reason').fill(t); await p.locator('#reason').press('Enter'); await p.waitForTimeout(700) }
+await p.locator('.excuses button').nth(0).click(); ok((await line()).includes('Nope') && !await isOpen(), 'putting it off is refused: ' + await line())
+await p.locator('.excuses button').nth(2).click(); ok(await line() === 'Finish one thing, then ask me again.', 'no break before anything is done')
+await p.screenshot({ path: `.impeccable/shots/${mode}-no.png` })
+await p.locator('.excuses button').nth(1).click(); await p.waitForTimeout(700); ok(await isOpen() && await p.locator('#pass b').textContent() === '10:00', 'a real reason opens it for ten minutes')
+await p.screenshot({ path: `.impeccable/shots/${mode}-yes.png` })
+await ask('i finished the gym'); ok(await p.locator('[data-task="1"]').isChecked() && !await isOpen(), 'saying a task is done ticks it')
+await ask('i need a break'); ok(await isOpen() && await p.locator('#pass b').textContent() === '5:00', 'one finished task earns a break')
+await ask('i need a break'); ok(!await isOpen(), 'but only one')
+await ask('<img src=x onerror=alert(1)>'); ok(await p.locator('.talk img').count() === 0 && (await p.locator('#heard').textContent()).startsWith('The guard says'), 'typed HTML stays text')
+await p.locator('.plea form button').click(); ok(await p.locator('#said').textContent() === '<img src=x onerror=alert(1)>', 'an empty reason is ignored')
+ok(await p.locator('.talk').evaluate(n => n.scrollHeight <= n.clientHeight + 8), 'his words fit')
 await p.locator('#wipe').scrollIntoViewIfNeeded(); const box = await p.locator('#lumi-stage').boundingBox()
 await p.mouse.move(box.x + box.width * .4, box.y + box.height * .4); await p.mouse.down(); await p.mouse.move(box.x + box.width * .75, box.y + box.height * .4, { steps: 5 }); await p.mouse.up()
 const x = parseFloat(await p.locator('#lumi-stage').evaluate(n => n.style.getPropertyValue('--x'))); ok(Math.abs(x - 75) < 2, `dragging follows the pointer (${x}%)`)

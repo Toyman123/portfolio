@@ -29,7 +29,7 @@
   <nav aria-label="Projects">
     <a href="#filing" data-p="blue">Divorce Filing</a>
     <a href="#lifts" data-p="orange">OptimalLifts</a>
-    <a href="#rotblock" data-p="green">RotBlock</a>
+    <a href="#parole" data-p="green">Parole</a>
     <a href="#lumi" data-p="amber">Lumi Cam</a>
   </nav>
   <div class="nav-end">
@@ -55,8 +55,8 @@
     <a class="obj o-note" data-p="orange" href="#lifts">
       <span class="obj-art"><span class="photo" aria-hidden="true"><img src="/src/assets/gym-original.webp" srcset="/src/assets/gym-original-s.webp 560w, /src/assets/gym-original.webp 1200w" sizes="(max-width:500px) 43vw, (max-width:900px) 54vw, max(21vw, min(40vh, 400px))" alt="" width="1200" height="1110"><img class="film" src="/src/assets/gym-lm4.webp" srcset="/src/assets/gym-lm4-s.webp 560w, /src/assets/gym-lm4.webp 1200w" sizes="(max-width:500px) 43vw, (max-width:900px) 54vw, max(21vw, min(40vh, 400px))" alt="" width="1200" height="1110"></span><span class="obj-name">OptimalLifts</span></span>
     </a>
-    <a class="obj o-phone" data-p="green" href="#rotblock">
-      <span class="obj-art"><span class="photo" aria-hidden="true"><img src="/src/assets/phone-original.webp" srcset="/src/assets/phone-original-s.webp 560w, /src/assets/phone-original.webp 1000w" sizes="(max-width:900px) 42vw, max(20vw, min(40vh, 430px))" alt="" width="1000" height="1186"><img class="film" src="/src/assets/phone-lm3.webp" srcset="/src/assets/phone-lm3-s.webp 560w, /src/assets/phone-lm3.webp 1000w" sizes="(max-width:900px) 42vw, max(20vw, min(40vh, 430px))" alt="" width="1000" height="1186"></span><span class="obj-name">RotBlock</span></span>
+    <a class="obj o-phone" data-p="green" href="#parole">
+      <span class="obj-art"><span class="photo" aria-hidden="true"><img src="/src/assets/phone-original.webp" srcset="/src/assets/phone-original-s.webp 560w, /src/assets/phone-original.webp 1000w" sizes="(max-width:900px) 42vw, max(20vw, min(40vh, 430px))" alt="" width="1000" height="1186"><img class="film" src="/src/assets/phone-lm3.webp" srcset="/src/assets/phone-lm3-s.webp 560w, /src/assets/phone-lm3.webp 1000w" sizes="(max-width:900px) 42vw, max(20vw, min(40vh, 430px))" alt="" width="1000" height="1186"></span><span class="obj-name">Parole</span></span>
     </a>
     <a class="obj o-photo" data-p="amber" href="#lumi">
       <span class="obj-art"><span class="photo" aria-hidden="true"><img src="/src/assets/rooftop-original.webp" srcset="/src/assets/rooftop-original-s.webp 800w, /src/assets/rooftop-original.webp 1920w" sizes="(max-width:500px) 48vw, (max-width:900px) 88vw, max(36vw, min(72vh, 740px))" alt="" width="1920" height="1080"><img class="film" src="/src/assets/rooftop-lm2.webp" srcset="/src/assets/rooftop-lm2-s.webp 800w, /src/assets/rooftop-lm2.webp 1920w" sizes="(max-width:500px) 48vw, (max-width:900px) 88vw, max(36vw, min(72vh, 740px))" alt="" width="1920" height="1080"></span><span class="obj-name">Lumi Cam</span></span>
@@ -109,39 +109,37 @@ felt strong</textarea>
   <div class="foot"><p>OptimalLifts is the workout tracker I use myself. The notebook runs a version of its set parser in your browser, with no AI. It matches nicknames to exercises and asks when a line is unclear. The live app needs a free account to save your workouts.</p><p class="links"><span>React, TypeScript, Supabase, Gemini API</span><a href="https://optimal-lifts.vercel.app" target="_blank" rel="noopener">Live app</a><a href="https://github.com/Toyman123/optimal-lifts" target="_blank" rel="noopener">Code</a></p></div>
 </section>
 
-<section class="project" id="rotblock" data-p="green" aria-labelledby="h-rot">
+<section class="project" id="parole" data-p="green" aria-labelledby="h-parole">
   <div class="head">
-    <h2 id="h-rot">Keep YouTube. Lose the scroll.</h2>
-    <p>RotBlock strips Shorts, Reels and endless feeds out of YouTube, Instagram and LinkedIn. Check a box and watch the phone.</p>
+    <h2 id="h-parole">Want YouTube? Convince the guard.</h2>
+    <p>Parole is an iPhone app I’m building. Your distracting apps sit in cells, and a pixel prison guard decides if your reason is good enough to let one out. Try to talk him into it.</p>
   </div>
-  <div class="stage scene rot">
+  <div class="stage scene parole">
     <div class="shot">
       <img class="bg" src="/src/assets/scene-phone.webp" alt="" width="1920" height="1080" loading="lazy">
-      <div class="phone" id="phone" role="img" aria-label="Example video app. The checkboxes beside it hide parts of the feed.">
+      <div class="phone" id="phone" role="img" aria-label="Parole on a phone: three locked apps and a pixel prison guard.">
         <div class="screen" aria-hidden="true">
-          <div class="bar"><span id="phone-title">Home</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5" stroke-linecap="round"/></svg></div>
-          <div class="view home">
-            <div class="fold" data-hide="hideHome"><div><div class="vid"><img src="/src/assets/feed-concert.webp" alt="" loading="lazy"><b>Full set from the front row</b></div></div></div>
-            <div class="fold" data-hide="hideShorts"><div><div class="shorts"><b>Shorts</b><div><img src="/src/assets/feed-night.webp" alt="" loading="lazy"><img src="/src/assets/feed-car.webp" alt="" loading="lazy"><img src="/src/assets/feed-couch.webp" alt="" loading="lazy"></div></div></div></div>
-            <div class="fold" data-hide="hideHome"><div><div class="vid"><img src="/src/assets/feed-friends.webp" alt="" loading="lazy"><b>Road trip, day three</b></div></div></div>
-            <div class="blocked"><b>What did you come here for?</b><span>The homepage feed is hidden. Search for something specific.</span><em>Search</em></div>
-          </div>
-          <div class="view watch">
-            <div class="player"><img src="/src/assets/feed-concert.webp" alt="" loading="lazy"><b>Full set from the front row</b></div>
-            <div class="fold" data-hide="hideComments"><div><div class="comments"><b>Comments</b><p>First</p><p>who is still watching this in 2026</p></div></div></div>
-            <div class="fold" data-hide="hideRecommended"><div><div class="next"><b>Up next</b><div><img src="/src/assets/feed-friends.webp" alt="" loading="lazy"><span>Road trip, day three</span></div><div><img src="/src/assets/feed-skater.webp" alt="" loading="lazy"><span>One board, one summer</span></div></div></div></div>
-          </div>
+          <canvas id="room" width="520" height="624"></canvas>
+          <div class="names"><span class="on">YouTube</span><span>TikTok</span><span>Instagram</span></div>
+          <div class="talk"><p id="said"><span>i'm bored</span></p><p id="line">Nope. “Finish essay” first.</p></div>
+          <div class="tray"><p id="pass"><b>5:00</b><span>YouTube</span></p><ul><li data-t="0">Finish essay<span>by 5 PM</span></li><li data-t="1">Gym<span>1h</span></li></ul></div>
         </div>
       </div>
     </div>
-    <div class="switches" role="group" aria-label="RotBlock filters">
-      <label><span><b>Block Shorts</b>Removes the shelf from the feed.</span><input type="checkbox" id="hideShorts"></label>
-      <label><span><b>Hide home feed</b>Leaves a search box instead.</span><input type="checkbox" id="hideHome"></label>
-      <label><span><b>Hide recommendations</b>Clears “Up next” under videos.</span><input type="checkbox" id="hideRecommended"></label>
-      <label><span><b>Hide comments</b>Ends the video at the video.</span><input type="checkbox" id="hideComments"></label>
+    <div class="plea">
+      <fieldset><legend>It’s 1 PM. Check off what’s done.</legend>
+        <label><input type="checkbox" data-task="0"><span><b>Finish essay</b>by 5 PM</span></label>
+        <label><input type="checkbox" data-task="1"><span><b>Gym</b>1 hour</span></label>
+      </fieldset>
+      <form id="plea">
+        <label for="reason">Why do you need YouTube?</label>
+        <div><input id="reason" type="text" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="Type a reason"><button type="submit">Ask</button></div>
+      </form>
+      <div class="excuses" role="group" aria-label="Reasons to try"><button type="button">just one video then i'll start</button><button type="button">how to cite a podcast in my essay</button><button type="button">i need a break</button></div>
+      <p class="hush" id="heard" role="status"></p>
     </div>
   </div>
-  <div class="foot"><p>One filter engine ships two ways: an iPhone home-screen app paired with a Safari userscript, and a native Android build that filters pages inside its own WebView. The feed above is an illustration using RotBlock’s real filter names.</p><p class="links"><span>TypeScript, React Native, Expo</span><a href="https://rotblock.vercel.app" target="_blank" rel="noopener">Live app</a><a href="https://github.com/Toyman123/RotBlock" target="_blank" rel="noopener">Code</a></p></div>
+  <div class="foot"><p>In the app, Apple’s on-device AI sorts your reason, then fixed rules decide from your day. That got 80% of 138 test excuses right, against 62% for the AI deciding alone (AI wrote and labeled the excuses). This page runs only the app’s backup word rules. The app runs on my iPhone as a demo, and real app locking comes next.</p><p class="links"><span>Swift, SwiftUI, Apple Foundation Models</span><a href="https://github.com/Toyman123/parole" target="_blank" rel="noopener">Code</a></p></div>
 </section>
 
 <section class="project" id="lumi" data-p="amber" aria-labelledby="h-lumi">
@@ -167,7 +165,7 @@ felt strong</textarea>
   <div class="rows">
     <div class="row"><h3>Vuetelligence</h3><div><p>Software Development Intern, remote</p><ul><li>Built AMY, a voice and text AI assistant on the Gemini API with a Simli avatar. It automates email and document generation, and is in testing with 10–20 users.</li><li>Added Simli avatars and ElevenLabs voice to VUWR, an AI meeting assistant with separate admin, employer and employee views, now used in test meetings.</li><li>Fixed avatar speech that ran out of sync by holding the animation until the audio starts.</li></ul></div><span>June 2026 – now</span></div>
     <div class="row"><h3>Cornell University</h3><p>B.S. Information Science, concentration in Interactive Technologies. GPA 3.99.<br>Object-oriented programming and data structures, backend development, networks. Spring 2027: Agentic AI Architecture and Trends in Web Development.</p><span>Class of 2029</span></div>
-    <div class="row"><h3>Tools</h3><p>Python, Java, TypeScript, SQL. React, React Native, Expo, Flask. Gemini API, Claude Agent Skills, Supabase, Docker, Google Cloud.</p></div>
+    <div class="row"><h3>Tools</h3><p>Python, Java, TypeScript, Swift, SQL. SwiftUI, React, React Native, Expo, Flask. Gemini API, Claude Agent Skills, Supabase, Docker, Google Cloud.</p></div>
   </div>
   </div>
 </section>
@@ -178,7 +176,7 @@ felt strong</textarea>
   <p class="want">I want to work in software engineering or applied AI. If your team is hiring interns, email me.</p>
   <div class="mail"><a href="mailto:troygoetz10@gmail.com">troygoetz10@gmail.com</a><button type="button" class="btn" id="copy">Copy email</button></div>
   <p class="links"><a href="/Troy_Goetz_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://www.linkedin.com/in/troy-goetz/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Toyman123" target="_blank" rel="noopener">GitHub</a></p>
-  <details class="credits"><summary>Photo credits</summary><p>Photos by Flo Karr, Cyril Saulnier, Christian Widell, Ezra Jeffrey, Priscilla Du Preez, Brooke Cagle, Sean Pollock, Jeremy Thomas and Unsplash, CC0. Developed in Lumi Cam.</p></details>
+  <details class="credits"><summary>Photo credits</summary><p>Photos by Flo Karr, Cyril Saulnier and Christian Widell, CC0. Developed in Lumi Cam.</p></details>
 </footer>
 <script type="module" src="/src/main.ts"></script>
 </body>

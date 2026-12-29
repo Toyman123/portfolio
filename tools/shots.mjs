@@ -5,7 +5,7 @@ const p = await (await b.newContext({ viewport: { width: +w, height: +h }, color
 p.on('console', m => m.type() === 'error' && console.log(name, 'console:', m.text())); p.on('pageerror', e => console.log(name, 'error:', e.message))
 await p.goto('http://localhost:5240/'); await p.waitForTimeout(3600)
 await p.screenshot({ path: `.impeccable/shots/${name}-0top.png` })
-for (const s of ['filing', 'lifts', 'rotblock', 'lumi', 'background']) {
+for (const s of ['filing', 'lifts', 'parole', 'lumi', 'background']) {
   await p.evaluate(s => document.getElementById(s).scrollIntoView({ behavior: 'instant' }), s); await p.waitForTimeout(500)
   if (+w < 700) { const box = await p.locator('#' + s).boundingBox(); await p.locator('#' + s).screenshot({ path: `.impeccable/shots/${name}-${s}.png` }) }
   else await p.screenshot({ path: `.impeccable/shots/${name}-${s}.png` })
