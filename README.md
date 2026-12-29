@@ -14,6 +14,7 @@ npm run build     # makes dist/, ready for any static host
 - `src/lib/cssa.ts` is a port of `cssa.py` from ny-divorce-skills.
 - `src/lib/guard.ts` is a port of Parole's backup word rules, tested against 784 answers from the Swift original. `src/lib/room.ts` draws the guard.
 - `tools/check.mjs` uses every control on the page (`desktop`, `phone`, `webkit` or `calm`).
+- `tools/guard-print.mjs` makes Parole's opening print from the demo's own screen.
 - `tools/small.mjs` makes the phone-sized copies of the opening photos.
 - `vite.config.ts` puts the site's address in the link preview (`SITE_URL`, or Vercel's own setting).
 - `tools/resume.mjs` makes the public resume without a phone number.
@@ -24,6 +25,5 @@ All CC0, from Wikimedia Commons, put through Lumi Cam's films with `tools/films.
 
 - "Rooftop Skateboarding", Flo Karr
 - "Pair of 8kg dumbbells", Cyril Saulnier
-- "Sweden (ZVsPI1s2w0U)", Christian Widell
 
 Court pages are excerpts of the blank New York State forms.

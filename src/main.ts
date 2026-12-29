@@ -247,45 +247,53 @@ parse()
 enter($('.lifts'), 3000)
 
 /* Parole */
-const phone = $('#phone'), screen_ = $('.screen')
-/* Fit the app to the glass of the photographed phone: corners as fractions of the photo. */
-const GLASS = [[.2555, .166], [.4715, .160], [.5285, .808], [.3105, .829]]
-function fit() {
-  const W = phone.clientWidth, H = phone.clientHeight, w = screen_.offsetWidth, h = screen_.offsetHeight
-  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = GLASS.map(([x, y]) => [x * W, y * H])
-  const dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3
-  const d = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / d, k = (dx1 * sy - sx * dy1) / d
-  screen_.style.transform = `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1].join()})`
-}
-new ResizeObserver(fit).observe(phone)
-
+const app = $('#guard'), lock = $<HTMLButtonElement>('#lock'), clock = $('#clock')
 const TASKS: Task[] = [{ title: 'Finish essay', size: 120, at: 17 * 60 }, { title: 'Gym', size: 60 }]
 const room = drawRoom($<HTMLCanvasElement>('#room'), calm), boxes = $$<HTMLInputElement>('[data-task]'), reason = $<HTMLInputElement>('#reason')
 const day = { now: 13 * 60, breaksTaken: 0, refusals: 0, vague: 0, usedMinutes: 0 }
-const tick = () => boxes.forEach((b, i) => { TASKS[i].done = b.checked; $(`[data-t="${i}"]`).classList.toggle('done', b.checked) })
+let ends = 0, ticking = 0, thinking = 0
+const tick = () => boxes.forEach((b, i) => { TASKS[i].done = b.checked })
+function shut() { clearInterval(ticking); ends = 0; app.classList.remove('open'); clock.textContent = 'Locked' }
+function count() {
+  const s = Math.max(0, Math.round((ends - Date.now()) / 1000))
+  clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+  if (!s) { shut(); room.react('flat', false); speak('Time’s up. Back inside.') }
+}
+const speak = (line: string) => { const p = $('#line'); p.textContent = line; p.classList.remove('dots'); pop(p) }
+/* Restarts a bubble's little rise. */
+const pop = (n: HTMLElement) => { if (!calm.matches) n.animate({ opacity: [0, 1], transform: ['translateY(10px) scale(.96)', 'none'] }, { duration: 260, easing: 'cubic-bezier(.16,1,.3,1)' }) }
 function plead(message: string) {
+  clearTimeout(thinking)
+  $('#said span').textContent = message; pop($('#said'))
+  if (ends) shut()
+  if (calm.matches) return answer(message)
+  $('#line').textContent = '…'; $('#line').classList.add('dots'); pop($('#line')); room.react('think', false)
+  thinking = window.setTimeout(answer, 600, message)
+}
+function answer(message: string) {
   const v = decide({ message, app: 'YouTube', tasks: TASKS, ...day })
   // Changing the list works in the app, but here the two tasks are fixed.
   if (v.edits) v.line = 'You can change the list in the app, not here.'
   if (v.finished !== undefined) { boxes[v.finished].checked = true; tick() }
   if (v.decision === 'refuse') day.refusals++
   if (v.decision === 'ask') day.vague++
-  if (v.decision === 'open') { day.usedMinutes += v.minutes; if (v.isBreak) day.breaksTaken++ }
-  $('#said span').textContent = message; $('#line').textContent = v.line
   const open = v.decision === 'open'
-  $('#pass b').textContent = `${v.minutes}:00`; phone.classList.toggle('open', open)
+  if (open) {
+    day.usedMinutes += v.minutes; if (v.isBreak) day.breaksTaken++
+    ends = Date.now() + v.minutes * 60000; app.classList.add('open'); count(); ticking = window.setInterval(count, 1000)
+  }
+  speak(v.line)
   room.react(open ? 'yes' : v.decision === 'refuse' ? 'no' : v.decision === 'ask' ? 'ask' : 'flat', open)
-  const result = open ? ` YouTube is open for ${v.minutes} minutes.` : ''
-  $('#heard').textContent = `The guard says: ${v.line}${result}`
-  phone.setAttribute('aria-label', `Parole on a phone. The guard says: ${v.line}${result}`)
+  $('#heard').textContent = `The guard says: ${v.line}${open ? ` YouTube is open for ${v.minutes} minutes.` : ''}`
 }
+lock.addEventListener('click', () => { shut(); room.react('flat', false); speak('Good. Back inside.'); $('#heard').textContent = 'YouTube is locked.'; reason.focus({ preventScroll: true }) })
 boxes.forEach((b) => b.addEventListener('change', () => { if (!b.checked) day.breaksTaken = Math.min(day.breaksTaken, boxes.filter((x) => x.checked).length); tick() }))
 $('#plea').addEventListener('submit', (e) => {
   e.preventDefault()
   const text = reason.value.trim()
   if (!text) return reason.focus()
   plead(text); reason.value = ''
-  if (matchMedia('(pointer: coarse)').matches) reason.blur() // puts the keyboard away so the phone shows
+  if (matchMedia('(pointer: coarse)').matches) reason.blur() // puts the keyboard away so the guard shows
 })
 $$('.excuses button').forEach((b) => b.addEventListener('click', () => plead(b.textContent!)))
 tick()

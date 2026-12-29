@@ -56,7 +56,7 @@
       <span class="obj-art"><span class="photo" aria-hidden="true"><img src="/src/assets/gym-original.webp" srcset="/src/assets/gym-original-s.webp 560w, /src/assets/gym-original.webp 1200w" sizes="(max-width:500px) 43vw, (max-width:900px) 54vw, max(21vw, min(40vh, 400px))" alt="" width="1200" height="1110"><img class="film" src="/src/assets/gym-lm4.webp" srcset="/src/assets/gym-lm4-s.webp 560w, /src/assets/gym-lm4.webp 1200w" sizes="(max-width:500px) 43vw, (max-width:900px) 54vw, max(21vw, min(40vh, 400px))" alt="" width="1200" height="1110"></span><span class="obj-name">OptimalLifts</span></span>
     </a>
     <a class="obj o-phone" data-p="green" href="#parole">
-      <span class="obj-art"><span class="photo" aria-hidden="true"><img src="/src/assets/phone-original.webp" srcset="/src/assets/phone-original-s.webp 560w, /src/assets/phone-original.webp 1000w" sizes="(max-width:900px) 42vw, max(20vw, min(40vh, 430px))" alt="" width="1000" height="1186"><img class="film" src="/src/assets/phone-lm3.webp" srcset="/src/assets/phone-lm3-s.webp 560w, /src/assets/phone-lm3.webp 1000w" sizes="(max-width:900px) 42vw, max(20vw, min(40vh, 430px))" alt="" width="1000" height="1186"></span><span class="obj-name">Parole</span></span>
+      <span class="obj-art"><span class="photo" aria-hidden="true"><img src="/src/assets/guard-original.webp" srcset="/src/assets/guard-original-s.webp 560w, /src/assets/guard-original.webp 1000w" sizes="(max-width:900px) 42vw, max(20vw, min(40vh, 430px))" alt="" width="1000" height="1411"><img class="film" src="/src/assets/guard-film.webp" srcset="/src/assets/guard-film-s.webp 560w, /src/assets/guard-film.webp 1000w" sizes="(max-width:900px) 42vw, max(20vw, min(40vh, 430px))" alt="" width="1000" height="1411"></span><span class="obj-name">Parole</span></span>
     </a>
     <a class="obj o-photo" data-p="amber" href="#lumi">
       <span class="obj-art"><span class="photo" aria-hidden="true"><img src="/src/assets/rooftop-original.webp" srcset="/src/assets/rooftop-original-s.webp 800w, /src/assets/rooftop-original.webp 1920w" sizes="(max-width:500px) 48vw, (max-width:900px) 88vw, max(36vw, min(72vh, 740px))" alt="" width="1920" height="1080"><img class="film" src="/src/assets/rooftop-lm2.webp" srcset="/src/assets/rooftop-lm2-s.webp 800w, /src/assets/rooftop-lm2.webp 1920w" sizes="(max-width:500px) 48vw, (max-width:900px) 88vw, max(36vw, min(72vh, 740px))" alt="" width="1920" height="1080"></span><span class="obj-name">Lumi Cam</span></span>
@@ -114,30 +114,22 @@ felt strong</textarea>
     <h2 id="h-parole">Want YouTube? Convince the guard.</h2>
     <p>Parole is an iPhone app I’m building. Your distracting apps sit in cells, and a pixel prison guard decides if your reason is good enough to let one out. Try to talk him into it.</p>
   </div>
-  <div class="stage scene parole">
-    <div class="shot">
-      <img class="bg" src="/src/assets/scene-phone.webp" alt="" width="1920" height="1080" loading="lazy">
-      <div class="phone" id="phone" role="img" aria-label="Parole on a phone: three locked apps and a pixel prison guard.">
-        <div class="screen" aria-hidden="true">
-          <canvas id="room" width="520" height="624"></canvas>
-          <div class="names"><span class="on">YouTube</span><span>TikTok</span><span>Instagram</span></div>
-          <div class="talk"><p id="said"><span>i'm bored</span></p><p id="line">Nope. “Finish essay” first.</p></div>
-          <div class="tray"><p id="pass"><b>5:00</b><span>YouTube</span></p><ul><li data-t="0">Finish essay<span>by 5 PM</span></li><li data-t="1">Gym<span>1h</span></li></ul></div>
-        </div>
+  <div class="stage parole">
+    <div class="cell" id="guard" role="group" aria-label="Parole demo">
+      <canvas id="room" width="392" height="540" aria-hidden="true"></canvas>
+      <div class="names" aria-hidden="true"><span class="on">YouTube</span><span>TikTok</span><span>Instagram</span></div>
+      <div class="talk" aria-hidden="true"><p id="said"><span>i'm bored</span></p><p id="line">Nope. “Finish essay” first.</p></div>
+      <div class="tray">
+        <p id="pass"><b id="clock">Locked</b><span>YouTube</span><button type="button" id="lock">Lock it up</button></p>
+        <fieldset><legend class="hush">Today’s tasks. Check off what’s done.</legend>
+          <label><input type="checkbox" data-task="0"><b>Finish essay</b><span>by 5 PM</span></label>
+          <label><input type="checkbox" data-task="1"><b>Gym</b><span>1h</span></label>
+        </fieldset>
+        <form id="plea"><label class="hush" for="reason">Why do you need YouTube?</label><input id="reason" type="text" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="I need YouTube to..."><button type="submit" aria-label="Ask the guard"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
       </div>
-    </div>
-    <div class="plea">
-      <fieldset><legend>It’s 1 PM. Check off what’s done.</legend>
-        <label><input type="checkbox" data-task="0"><span><b>Finish essay</b>by 5 PM</span></label>
-        <label><input type="checkbox" data-task="1"><span><b>Gym</b>1 hour</span></label>
-      </fieldset>
-      <form id="plea">
-        <label for="reason">Why do you need YouTube?</label>
-        <div><input id="reason" type="text" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="Type a reason"><button type="submit">Ask</button></div>
-      </form>
-      <div class="excuses" role="group" aria-label="Reasons to try"><button type="button">just one video then i'll start</button><button type="button">how to cite a podcast in my essay</button><button type="button">i need a break</button></div>
       <p class="hush" id="heard" role="status"></p>
     </div>
+    <div class="excuses" role="group" aria-labelledby="try"><p id="try">Try one, or type your own.</p><button type="button">just one video then i'll start</button><button type="button">how to cite a podcast in my essay</button><button type="button">my mom sent me a link and she's waiting</button><button type="button">i need a break</button></div>
   </div>
   <div class="foot"><p>In the app, Apple’s on-device AI sorts your reason, then fixed rules decide from your day. That got 80% of 138 test excuses right, against 62% for the AI deciding alone (AI wrote and labeled the excuses). This page runs only the app’s backup word rules. The app runs on my iPhone as a demo, and real app locking comes next.</p><p class="links"><span>Swift, SwiftUI, Apple Foundation Models</span><a href="https://github.com/Toyman123/parole" target="_blank" rel="noopener">Code</a></p></div>
 </section>
@@ -176,7 +168,7 @@ felt strong</textarea>
   <p class="want">I want to work in software engineering or applied AI. If your team is hiring interns, email me.</p>
   <div class="mail"><a href="mailto:troygoetz10@gmail.com">troygoetz10@gmail.com</a><button type="button" class="btn" id="copy">Copy email</button></div>
   <p class="links"><a href="/Troy_Goetz_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://www.linkedin.com/in/troy-goetz/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Toyman123" target="_blank" rel="noopener">GitHub</a></p>
-  <details class="credits"><summary>Photo credits</summary><p>Photos by Flo Karr, Cyril Saulnier and Christian Widell, CC0. Developed in Lumi Cam.</p></details>
+  <details class="credits"><summary>Photo credits</summary><p>Photos by Flo Karr and Cyril Saulnier, CC0. Developed in Lumi Cam.</p></details>
 </footer>
 <script type="module" src="/src/main.ts"></script>
 </body>
