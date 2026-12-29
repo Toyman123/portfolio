@@ -1,6 +1,6 @@
 import { childSupport } from './lib/cssa'
 import { EXERCISES } from './lib/exercises'
-import { decide, type Task } from './lib/guard'
+import { decide, type Task, type Verdict } from './lib/guard'
 import { parseWorkoutNote } from './lib/parser'
 import { drawRoom } from './lib/room'
 import natural from './assets/rooftop-lm1.webp'
@@ -259,19 +259,32 @@ function count() {
   clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
   if (!s) { shut(); room.react('flat', false); speak('Time’s up. Back inside.') }
 }
-const speak = (line: string) => { const p = $('#line'); p.textContent = line; p.classList.remove('dots'); pop(p) }
+const speak = (line: string) => { const p = $('#line'); p.textContent = line; p.classList.remove('dots'); hug(p); pop(p) }
+/* A box around wrapped text keeps the full width; this closes it to the longest line, and aims the tail at the guard. */
+function hug(n: HTMLElement) {
+  n.style.width = ''; n.style.marginLeft = ''
+  const text = document.createRange(), s = getComputedStyle(n); text.selectNodeContents(n.querySelector('span') ?? n)
+  n.style.width = `${Math.ceil(Math.max(0, ...[...text.getClientRects()].map(q => q.width)) + parseFloat(s.paddingLeft) + parseFloat(s.paddingRight)) + 1}px`
+  const talk = $('.talk'), at = parseFloat(getComputedStyle(app).getPropertyValue('--gx')) - parseFloat(getComputedStyle(app).getPropertyValue('--tl'))
+  const left = Math.max(0, Math.min(talk.offsetWidth - n.offsetWidth, at - n.offsetWidth * (n.id === 'line' ? .5 : .28)))
+  n.style.marginLeft = `${left}px`; n.style.setProperty('--tail', `${at - left}px`)
+}
+const hugAll = () => { hug($('#said')); hug($('#line')) }
+document.fonts.ready.then(hugAll); addEventListener('resize', hugAll)
 /* Restarts a bubble's little rise. */
 const pop = (n: HTMLElement) => { if (!calm.matches) n.animate({ opacity: [0, 1], transform: ['translateY(10px) scale(.96)', 'none'] }, { duration: 260, easing: 'cubic-bezier(.16,1,.3,1)' }) }
 function plead(message: string) {
   clearTimeout(thinking)
-  $('#said span').textContent = message; pop($('#said'))
+  $('#said span').textContent = message; hug($('#said')); pop($('#said'))
+  if ($('.talk').getBoundingClientRect().top < 60) app.scrollIntoView({ block: 'start' }) // on phones the sheet can push him out of view
   if (ends) shut()
   if (calm.matches) return answer(message)
-  $('#line').textContent = '…'; $('#line').classList.add('dots'); pop($('#line')); room.react('think', false)
+  $('#line').textContent = '…'; $('#line').classList.add('dots'); hug($('#line')); pop($('#line')); room.react('think', false)
   thinking = window.setTimeout(answer, 600, message)
 }
 function answer(message: string) {
-  const v = decide({ message, app: 'YouTube', tasks: TASKS, ...day })
+  const other = /\b(tik ?tok|insta(gram)?|ig)\b/i.test(message) && !/\byou ?tube\b|\babout (tik ?tok|insta)/i.test(message)
+  const v: Verdict = other ? { decision: 'chat', line: 'Only YouTube is up for parole here.', minutes: 0 } : decide({ message, app: 'YouTube', tasks: TASKS, ...day })
   // Changing the list works in the app, but here the two tasks are fixed.
   if (v.edits) v.line = 'You can change the list in the app, not here.'
   if (v.finished !== undefined) { boxes[v.finished].checked = true; tick() }
